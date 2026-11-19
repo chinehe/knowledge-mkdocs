@@ -267,3 +267,118 @@ func main() {
 | 开发者建议 | 对称加密默认选 AES-256-GCM |
 
 **一句话总结**：除非有国密合规要求（用 SM4）或无 AES 硬件加速的场景（考虑 ChaCha20），否则 **AES-256-GCM** 就是你的答案。
+
+## 8. 工程实践：用 Fernet 加密存储敏感数据
+
+前面讨论的都是"怎么选算法、怎么用好 API"。但在真实的后端项目里，更常见的需求是一个很具体的小问题：**第三方 API 密钥、访问令牌这类敏感凭证不应明文入库，需要一个可逆的对称加密方案**——存的时候加密、用的时候能解回原文。Python 的 `cryptography` 库为此提供了 `Fernet`，它把 AES 封装成了开箱即用的工具。
+
+### 8.1 Fernet 是什么
+
+`Fernet` 是 `cryptography` 库提供的高层封装，专门用于"加密一段数据、以后能原样解回"的对称加密场景。它底层组合了两样东西：
+
+| 组成 | 作用 |
+|------|------|
+| **AES-128-CBC** | 负责加密，保证机密性 |
+| **HMAC-SHA256** | 负责认证，保证完整性与真实性 |
+
+它的关键特性：
+
+- **密文自带完整性校验**：采用"先加密再认证"（Encrypt-then-MAC）的组合。解密时先用 HMAC 校验，密文一旦被篡改（哪怕改动一个字节），解密直接抛异常，而不会返回一段错误明文。
+- **自动处理 IV 与填充**：每次加密内部随机生成 IV，并完成 CBC 所需的填充，调用方不用关心这些细节。
+- **密文自带时间戳**：可选地支持"令牌有效期"校验（`decrypt(token, ttl=...)`），超时的密文会被拒绝。
+
+对照本文第 4.1 节的工作模式表：Fernet 走的是 **CBC + HMAC** 这一行。它把"选模式、生成 IV、做填充、加消息认证码、按正确顺序先验证再解密"这些容易出错的步骤全部封装好，省去了自己拼装的风险。可以把它理解为 AES-CBC 的"工程成品"。
+
+> 它用的是 AES-128 而非本文推荐的 AES-256-GCM。对于加密数据库里少量短凭证的场景，AES-128 的强度完全够用；真正的风险点不在密钥长度，而在密钥管理（见 8.4）。如果追求 AEAD 一体化且可自定义密钥长度，`cryptography` 库里还有 `AESGCM` 可选。
+
+### 8.2 密钥：生成、存放与启动校验
+
+Fernet 的密钥是一段 **44 字符的 urlsafe base64 字符串**（解码后为 32 字节，其中 16 字节给 AES、16 字节给 HMAC）。生成方式：
+
+```python
+from cryptography.fernet import Fernet
+
+# 生成一个新密钥，打印出来保存到密钥管理服务或环境变量
+print(Fernet.generate_key().decode())
+# 形如: 7B1p…（44 个 urlsafe base64 字符）
+```
+
+密钥的存放原则与本文第 4.2 节一致：
+
+- **不入库、不写进代码**：放环境变量或 KMS / Vault 等密钥管理服务。密文和密钥绝不能存在同一个地方——否则等于没加密。
+- **启动时顺带校验**：应用启动加载配置时，直接拿它构造一次 `Fernet(key)`。这个构造过程会校验密钥格式，密钥缺失或格式非法会立刻失败（fail fast），避免等到真正加解密时才在运行途中报错。
+
+用配置类（以 `pydantic-settings` 为例）把校验前移到启动阶段：
+
+```python
+from pydantic import SecretStr, field_validator
+from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    # 用 SecretStr 包装，打印配置或写日志时值会显示为 **********
+    credential_encryption_key: SecretStr
+
+    @field_validator("credential_encryption_key")
+    @classmethod
+    def _check_fernet_key(cls, v: SecretStr) -> SecretStr:
+        from cryptography.fernet import Fernet
+
+        Fernet(v.get_secret_value().encode())  # 密钥非法会在此抛错
+        return v
+```
+
+### 8.3 用法示例
+
+把加解密收敛到一个小类里，上层业务只调 `encrypt` / `decrypt`：
+
+```python
+from cryptography.fernet import Fernet
+
+
+class CredentialCipher:
+    """把明文凭证加密成可入库的字符串，读出时再解回明文。"""
+
+    def __init__(self, key: str) -> None:
+        self._fernet = Fernet(key.encode())
+
+    def encrypt(self, plaintext: str) -> str:
+        # 加密后得到 bytes，解码成 str 方便直接存文本字段
+        return self._fernet.encrypt(plaintext.encode()).decode()
+
+    def decrypt(self, ciphertext: str) -> str:
+        return self._fernet.decrypt(ciphertext.encode()).decode()
+```
+
+在业务层的典型用法：写库前加密，读出后解密。
+
+```python
+cipher = CredentialCipher(settings.credential_encryption_key.get_secret_value())
+
+# 存：明文凭证加密后写入数据库的文本字段
+provider.api_key_encrypted = cipher.encrypt("sk-my-service-secret-value")
+
+# 取：从库里读出密文再还原
+plaintext = cipher.decrypt(provider.api_key_encrypted)
+```
+
+一个容易让人意外、但其实是**正确表现**的现象：
+
+```python
+token1 = cipher.encrypt("same-plaintext")
+token2 = cipher.encrypt("same-plaintext")
+
+token1 != token2                       # True：两次密文不同
+cipher.decrypt(token1) == cipher.decrypt(token2)  # True：都能解回原文
+```
+
+同一段明文每次加密得到的密文都不一样，因为每次都用了新的随机 IV。这正是安全加密应有的样子——它避免了相同明文产生相同密文、从而泄露"两条记录的凭证相同"这类信息（对照第 4.1 节为什么禁用 ECB）。
+
+### 8.4 注意事项
+
+| 事项 | 说明 |
+|------|------|
+| **对称加密，密钥即一切** | 加解密用同一把密钥。密钥一旦泄露，所有密文都能被解开。保护密钥的优先级高于一切。 |
+| **密钥轮换要重新加密** | 更换密钥后，旧密文用新密钥解不开。轮换时需要用旧密钥把存量密文全部解出、再用新密钥加密回去。可借助 `MultiFernet` 支持多密钥平滑过渡。 |
+| **篡改会报错而非静默** | 密文被改动后 `decrypt` 抛 `InvalidToken` 异常，调用方要捕获处理，不要吞掉。 |
+| **不要存错地方** | 密钥和密文分开存放；密文可以入库，密钥只能在环境变量或密钥服务里。 |

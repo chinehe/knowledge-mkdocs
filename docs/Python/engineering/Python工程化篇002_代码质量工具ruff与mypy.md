@@ -587,6 +587,43 @@ error: Argument 2 to "add_exception_handler" of "Starlette" has incompatible typ
 | `@app.exception_handler(AppError)` | mypy 通过 | 项目采用 |
 | `app.add_exception_handler(AppError, func)` | mypy 报 `arg-type` | 需要把参数写成 `Exception` 再在函数里收窄类型 |
 
+### 8.4. 变量类型由第一个赋值分支推断
+
+在 `if`/`else` 两个分支里给同一个变量赋值，一个分支赋非空的值、另一个分支把 `X | None`（Optional）赋给它，mypy 会在**后一个赋值那一行**报错，而不是在后面的判空处：
+
+```python
+def pick(repo: Repo, item_id: int, create_new: bool) -> Item:
+    if create_new:
+        item = Item()                 # 第一个分支：类型是 Item
+    else:
+        item = repo.get(item_id)      # repo.get(...) -> Item | None
+        if item is None:
+            raise NotFoundError("记录不存在")
+    return item
+```
+
+```text
+error: Incompatible types in assignment (expression has type "Item | None", variable has type "Item")  [assignment]
+```
+
+原因：mypy 用**第一个赋值分支**确定变量的声明类型。这里 `if` 分支先把 `Item()` 赋给 `item`，于是 `item` 的类型被定成 `Item`；轮到 `else` 分支时，`repo.get(...)` 返回的是 `Item | None`，把一个可能为 `None` 的值赋给类型为 `Item` 的变量就不兼容了。报错落在 `else` 的赋值行，后面的 `if item is None` 判空来不及纠正这一步。
+
+解决：`else` 分支先用一个临时变量接住 `X | None`，判空（为 `None` 时抛错或返回）之后，再把已经收窄为 `X` 的值赋给目标变量。这样每个分支赋给目标变量的都是确定非空的 `X`：
+
+```python
+def pick(repo: Repo, item_id: int, create_new: bool) -> Item:
+    if create_new:
+        item = Item()
+    else:
+        found = repo.get(item_id)     # 临时变量，类型 Item | None
+        if found is None:
+            raise NotFoundError("记录不存在")
+        item = found                  # 此处 found 已收窄为 Item
+    return item
+```
+
+> 关键在于：决定目标变量类型的是第一个赋给它的表达式。只要保证每个分支赋过去的都是非空类型，顺序和分支多少都不影响。临时变量的判空收窄是 mypy 能理解的，`item` 自始至终都是 `Item`。
+
 ## 9. typeshed 版本差异：lifespan 的返回类型
 
 ### 9.1. 现象

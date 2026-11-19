@@ -334,6 +334,33 @@ async def readyz() -> HealthResponse: ...
 
 请求路径总是以 `/` 开头，而注册的路径是字面量 `readyz`，两者永远匹配不上。排查 404 时，先打开 `/openapi.json` 或 `/docs` 看实际注册的路径。路由路径一律以 `/` 开头。
 
+### 4.5. 批量操作用 POST，并注意字面量路径的注册顺序
+
+批量删除这类接口，建议用 `POST /items/batch-delete` 并在请求体里传 id 列表，而不是用 `DELETE /items` 带请求体：
+
+```python
+class ItemBatchDelete(BaseModel):
+    ids: list[uuid.UUID]
+
+
+@router.post("/batch-delete", summary="批量删除", status_code=status.HTTP_204_NO_CONTENT)
+async def batch_delete_items(body: ItemBatchDelete, service: ItemServiceDep) -> None:
+    await service.delete_many(body.ids)
+```
+
+选 `POST` 而不是 `DELETE` 有两个原因：
+
+| 原因 | 说明 |
+| ---- | ---- |
+| DELETE 携带请求体不可靠 | HTTP 规范对 `DELETE` 请求体的语义未定义，部分代理、网关、负载均衡器会直接丢弃 `DELETE` 的请求体，到达应用时 id 列表已经为空 |
+| 避免与单条删除混淆 | 批量删除作用于集合，单条删除是 `DELETE /items/{id}`，用不同的方法和路径区分，语义更清晰 |
+
+**坑：字面量路径被路径参数吞掉。**
+
+- **现象**：`/items/batch-delete` 和 `/items/{id}` 都是 `POST` 方法时，请求 `/items/batch-delete` 可能没有命中批量删除，而是被当成 `id = "batch-delete"` 去匹配 `/items/{id}`。若 `{id}` 声明为 `uuid.UUID` 等带类型的参数，`"batch-delete"` 解析失败，直接返回 422。
+- **原因**：FastAPI 按**注册顺序**匹配路由，先注册的先匹配。如果 `/items/{id}` 注册在前，`batch-delete` 会先落进这个路径参数。
+- **做法**：把字面量路径（`/items/batch-delete`）注册在路径参数路径（`/items/{id}`）**之前**。同一文件里按这个顺序声明即可——固定字面量的路由写在带 `{...}` 的路由上面。
+
 ## 5. 返回类型注解即响应模型
 
 ### 5.1. 用返回类型声明响应
@@ -375,6 +402,34 @@ class UserResponse(BaseModel):
 
 ```python
 UserResponse.model_validate(user)   # user 是 ORM 对象
+```
+
+### 5.3. 字段名以 model_ 开头：关闭 protected namespaces
+
+Pydantic v2 默认把 `model_` 当作受保护的命名空间（protected namespace），因为 `model_validate`、`model_dump`、`model_config` 等都是模型自身的方法和属性。当 schema 里出现以 `model_` 开头的字段名（如 `model_name`、`model_id`）时，会收到类似下面的告警：
+
+```text
+Field "model_name" has conflict with protected namespace "model_".
+```
+
+在该 schema 上设置 `model_config = ConfigDict(protected_namespaces=())`（传入空元组），即可关闭这项保护，告警消失：
+
+```python
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class LLMModelCreate(BaseModel):
+    # 字段名以 model_ 开头，关闭 protected namespace 保护，否则产生告警
+    model_config = ConfigDict(protected_namespaces=())
+
+    model_name: str = Field(min_length=1, max_length=100)
+    display_name: str = Field(min_length=1, max_length=100)
+```
+
+如果同一个 schema 还需要从 ORM 对象构造，两项配置写在同一个 `ConfigDict` 里即可：
+
+```python
+model_config = ConfigDict(from_attributes=True, protected_namespaces=())
 ```
 
 ## 6. 生产环境关闭接口文档

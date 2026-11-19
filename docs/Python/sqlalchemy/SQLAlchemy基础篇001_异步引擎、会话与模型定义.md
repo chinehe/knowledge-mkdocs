@@ -318,6 +318,12 @@ class User(TimestampMixin, Base):  # Mixin 写在 Base 前面
 
 注意 `onupdate` 是 SQLAlchemy 层面的行为，不会写进表结构。直接用 SQL 执行 UPDATE 时 `updated_at` 不会变；需要数据库层面保证就得用触发器。
 
+还要分清 `onupdate` 的触发边界：它只在**这一行自身被 UPDATE** 时才生效——SQLAlchemy 是在针对该行生成的 UPDATE 语句的 SET 子句里补上 `updated_at=now()`。只往子表插入一行，并不会对父行执行 UPDATE，父行的 `updated_at` 保持不动。
+
+- 现象：子表（如 `child`）新增了数据，父表（如 `parent`）对应那一行的 `updated_at` 却没变，按 `updated_at` 倒序排列时父行没有"浮"到最前。
+- 原因：插入子行只对子表执行 INSERT，父行没有被 UPDATE，`onupdate` 自然不触发。
+- 解决：需要"父行随子行活动冒泡到最近活跃"时，在插入子行的同一段业务里显式更新父行。例如给已加载的父对象赋值 `parent.updated_at = now`，或执行一条 `update(Parent).where(Parent.id == parent_id).values(updated_at=now)`。
+
 ## 8. default 与 server_default
 
 两者都是"插入时没给值就用默认值"，区别在于**由谁来填**：
@@ -361,6 +367,34 @@ CREATE TABLE users (
 >
 > print(CreateTable(User.__table__).compile(dialect=postgresql.dialect()))
 > ```
+
+### 8.1. server_default 接收的是原生 SQL 文本
+
+`server_default` 的值会原样写进表结构的 `DEFAULT` 子句，所以它接收的是**数据库能直接执行的 SQL 文本**，不是 Python 值。字符串、中文等字面量必须自己带上 SQL 的单引号。
+
+例如希望某列的默认值是字符串"新对话"：
+
+```python
+from sqlalchemy import text
+
+# 正确：文本里显式带单引号，生成 DEFAULT '新对话'
+title: Mapped[str] = mapped_column(String(255), server_default=text("'新对话'"))
+
+# 错误：生成 DEFAULT 新对话（没有引号），是非法 SQL
+title: Mapped[str] = mapped_column(String(255), server_default="新对话")
+```
+
+- 现象：建表或迁移时报语法错误，DDL 里出现 `DEFAULT 新对话` 这种没加引号的默认值。
+- 原因：`server_default` 把字符串当作原生 SQL 片段拼进 DDL，`新对话` 被当成标识符而不是字符串字面量。
+- 解决：用 `text("'新对话'")`，或在字符串里显式加上引号，让生成的 SQL 是 `DEFAULT '新对话'`。
+
+如果某列只会通过 ORM 创建行（不会有人绕过 ORM 直接写 SQL 插入），给 Python 侧的 `default=` 就够了，不必再配 `server_default`：
+
+```python
+title: Mapped[str] = mapped_column(String(255), default="新对话")
+```
+
+这时默认值由 SQLAlchemy 在 INSERT 时填入，字符串按参数传给驱动，不存在自己加引号的问题。
 
 ## 9. 主键与外键
 
@@ -510,6 +544,46 @@ SELECT refresh_tokens.id, ...
 FROM refresh_tokens JOIN users ON users.id = refresh_tokens.user_id
 WHERE users.is_active IS true
 ```
+
+### 10.5. 计数查询与布尔条件
+
+统计行数用 `func.count()`，并用 `select_from()` 指定来源表；计数一定返回一行一列，取值用 `scalar_one()`：
+
+```python
+async def count_for_user(self, user_id: uuid.UUID) -> int:
+    result = await self.session.execute(
+        select(func.count()).select_from(MyItem).where(MyItem.user_id == user_id)
+    )
+    return result.scalar_one()
+```
+
+生成的 SQL：
+
+```sql
+SELECT count(*) AS count_1 FROM my_item WHERE my_item.user_id = %(user_id_1)s::UUID
+```
+
+布尔列作查询条件时写 `.is_(True)` / `.is_(False)`，生成 `IS true` / `IS false`。不要写 `== True`：虽然能跑，但 ruff 会按 `E712`（禁止与 `True` / `False` 作相等比较）报警告，和 §10.3 里 `== None` 属于同一类规则。
+
+### 10.6. Core 批量删除与级联
+
+用 `delete()` 构造的批量删除是 Core 层语句，直接对表执行 `DELETE`，**不会触发 ORM relationship 上配置的级联**。要连带删掉子表数据，依赖的是**数据库外键的 `ON DELETE CASCADE`**（见 §9.2）。
+
+```python
+async def delete_many(self, parent_ids: Sequence[uuid.UUID]) -> None:
+    # child 表对 parent 的外键是 ON DELETE CASCADE，数据库会连带删掉子表数据
+    await self.session.execute(delete(Parent).where(Parent.id.in_(parent_ids)))
+```
+
+生成的 SQL：
+
+```sql
+DELETE FROM parent WHERE parent.id IN (...)
+```
+
+当模型之间**没有定义 relationship**（只用外键列关联）时，ORM 并不知道父子关系，这种连带删除只能靠数据库外键完成。所以子表外键一定要带 `ondelete="CASCADE"`，否则删除父行时要么因外键约束失败，要么留下指向已删父行的孤儿数据。
+
+> ORM relationship 的级联（如 `cascade="all, delete-orphan"`）走的是另一条路径：删除时先把子对象加载进会话再逐个删，需要模型里声明了 relationship 才生效。Core 的 `delete()` 不加载对象，两者不要混淆。
 
 ## 11. flush 与 commit：分层职责
 
