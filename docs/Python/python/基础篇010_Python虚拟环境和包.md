@@ -126,6 +126,46 @@ uv python list        # 查看可用和已安装的 Python 版本
 uv python install 3.13
 ```
 
+### 3.3. 读懂 uv python list 与多版本共存
+
+`uv python list` 会把"可以使用的"和"已经安装的"Python 一起列出来，输出大致是这样（节选）：
+
+```text
+cpython-3.14.3-macos-aarch64-none                 <download available>
+cpython-3.13.12-macos-aarch64-none                <download available>
+cpython-3.13.12+freethreaded-macos-aarch64-none   <download available>
+cpython-3.12.13-macos-aarch64-none                /path/to/uv/python/cpython-3.12.../bin/python3.12
+cpython-3.11.16-macos-aarch64-none                /opt/homebrew/bin/python3.11 -> ...
+cpython-3.11.16-macos-aarch64-none                ~/.pyenv/shims/python3
+cpython-3.9.6-macos-aarch64-none                  /usr/bin/python3
+```
+
+读这张表只看两列：左边是版本标识，右边是状态。
+
+* 右边是 `<download available>`：uv 知道有这个版本，但本机还没装，需要时用 `uv python install <版本>` 就能下载。
+* 右边是一个**路径**：这个版本已经装在机器上，并被 uv 发现了。路径指向的就是那个解释器程序本体。
+
+#### 3.3.1. 多来源的 Python 可以共存
+
+一台开发机上往往同时存在多个来源的 Python，它们各自独立、互不冲突，`uv python list` 会把它们都列出来：
+
+| 来源 | 典型路径特征 | 说明 |
+|------|-------------|------|
+| 系统自带 | `/usr/bin/python3` | 操作系统预装，供系统工具使用 |
+| 包管理器（如 Homebrew） | `/opt/homebrew/bin/python3.x` | 手动用包管理器装的 |
+| 版本管理器（如 pyenv） | `~/.pyenv/shims/python3` | 早期用 pyenv 装的 |
+| uv 自己管理 | `uv` 数据目录下的 python | `uv python install` 下载的独立副本 |
+
+同一个版本号在表里出现多行是正常的——那是同一版本被不同工具分别装过。使用 uv 管理项目时不需要清理这些历史安装：每个项目通过 `.python-version` 和 `.venv` 各自锁定，底层有多少个 Python 都不影响。
+
+#### 3.3.2. 不要动系统自带的 Python
+
+列表里路径为 `/usr/bin/python3`（或类似系统目录）的那个是**操作系统自带**的解释器。许多系统工具依赖它，**不要往里面装包、也不要升级或卸载它**，否则可能破坏系统功能。项目一律用虚拟环境（见第 1 节），需要别的版本就让 uv 单独下载，永远不碰系统那一个。
+
+#### 3.3.3. `+freethreaded` 是什么
+
+版本标识里带 `+freethreaded` 的（如 `cpython-3.13...+freethreaded`）是 CPython 从 3.13 起提供的**实验性"无 GIL"构建**。普通构建受全局解释器锁（GIL）限制，同一时刻只有一个线程执行 Python 字节码；free-threaded 构建尝试去掉这个锁，让多线程能真正并行利用多核。目前仍是实验特性，日常学习和开发用普通构建即可，不要选 `+freethreaded`。关于 GIL 的来龙去脉，见并发编程相关章节。
+
 ## 4. 管理依赖
 
 ### 4.1. uv add：添加依赖

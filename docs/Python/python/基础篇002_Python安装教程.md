@@ -92,3 +92,71 @@ python3 --version
 | VS Code | 轻量级编辑器 | [官网下载](https://code.visualstudio.com/) |
 | PyCharm Community | 专业Python IDE | [官网下载](https://www.jetbrains.com/pycharm/) |
 | Jupyter Notebook | 数据分析环境 | `pip install notebook` |
+
+## 4. 配置项目解释器
+
+装好 Python、用虚拟环境（如 uv 创建的 `.venv`）建好项目之后，还要让 IDE **使用项目里那个虚拟环境的解释器**。这一步最容易被忽略，但不做对会有两个典型后果：
+
+* 代码补全、跳转、类型检查用的是别的 Python，提示不准；
+* 运行或调试时报 `ModuleNotFoundError`，因为用错解释器、找不到装在虚拟环境里的依赖。
+
+下面假设项目目录是 `my-service`，虚拟环境在 `my-service/.venv`。
+
+### 4.1. VS Code
+
+1. 用 VS Code 打开项目根目录。
+2. 按 `Ctrl/Cmd + Shift + P` 打开命令面板，输入并选择 `Python: Select Interpreter`。
+3. 在列表里选路径指向 `my-service/.venv/bin/python`（Windows 为 `my-service\.venv\Scripts\python.exe`）的那一项，通常会标注 `('.venv')`。
+4. 选好后，窗口右下角状态栏会显示当前解释器，例如 `Python 3.12.x ('.venv')`。
+
+> 若列表里没有出现 `.venv`，可以选 `Enter interpreter path` 手动指到上面的路径。
+
+### 4.2. PyCharm
+
+1. 打开 `Settings`（Windows: `File → Settings`；macOS: `PyCharm → Settings`）。
+2. 进入 `Project: <项目名> → Python Interpreter`。
+3. 点右上角齿轮或 `Add Interpreter → Add Local Interpreter`。
+4. 左侧选 `Existing`（已存在的环境），解释器路径浏览到 `my-service/.venv/bin/python`。
+5. 确定后，设置页会列出该环境里已安装的包，状态栏也会显示对应解释器。
+
+> PyCharm 有时会自动探测到项目里的 `.venv` 并在顶部弹条提示"配置解释器"，直接采纳即可。
+
+## 5. 使用调试器
+
+Python 在 IDE 里的断点调试，与其他语言的体验基本一致：设断点、启动调试、逐步执行、观察变量和调用栈。前提是已按上一节选对解释器。
+
+以一个入口文件 `main.py` 为例：
+
+```python
+def main():
+    message = "hello"
+    print(message)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+### 5.1. VS Code
+
+1. 打开 `main.py`，在 `print(message)` 所在行号左侧点击，出现红点即断点。
+2. 按 `F5` 启动调试（首次会让你选择调试配置，选 `Python File`）。
+3. 程序在断点处暂停，左侧 `Run and Debug` 面板显示局部变量和调用栈，顶部工具条提供继续、单步跳过、单步进入等操作。
+
+### 5.2. PyCharm
+
+1. 打开 `main.py`，在目标行号右侧点击设置断点。
+2. 右键编辑器选 `Debug 'main'`，或点击运行配置旁的调试（虫子）图标。
+3. 程序在断点处暂停，底部 `Debug` 面板显示变量与调用栈，用工具条上的按钮或快捷键继续执行。
+
+### 5.3. 常用调试快捷键对照
+
+| 操作 | VS Code | PyCharm |
+| :--- | :--- | :--- |
+| 继续运行到下一个断点 | `F5` | `F9` |
+| 单步跳过（不进入函数） | `F10` | `F8` |
+| 单步进入（进入函数内部） | `F11` | `F7` |
+| 跳出当前函数 | `Shift + F11` | `Shift + F8` |
+| 停止调试 | `Shift + F5` | `Cmd/Ctrl + F2` |
+
+> 命令行与 IDE 图形界面各有适用场景：图形界面创建项目、装包、配置解释器都更直观；但命令行（如 `uv` 系列命令）跨 IDE 通用，也更能看清每一步在做什么。初学阶段建议以命令行为主理解机制，日常开发再按习惯使用 IDE 的图形功能。
