@@ -29,11 +29,11 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 步骤3：验证安装
 ```shell
-## 打开命令提示符（cmd）
+# 打开命令提示符（cmd）
 python --version
-## 应显示：Python 3.x.x
+# 应显示：Python 3.x.x
 
-## 测试运行
+# 测试运行
 python -c "print('Hello Python!')"
 ```
 
@@ -49,13 +49,13 @@ python3 --version
 
 #### 2.2.2. 方法二：使用Homebrew（适合开发者）
 ```shell
-## 1. 安装Homebrew（如未安装）
+# 1. 安装Homebrew（如未安装）
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-## 2. 安装Python
+# 2. 安装Python
 brew install python
 
-## 3. 验证
+# 3. 验证
 python3 --version
 ```
 
@@ -63,26 +63,26 @@ python3 --version
 
 #### 2.3.1. Ubuntu/Debian系统
 ```shell
-## 1. 更新软件包
+# 1. 更新软件包
 sudo apt update
 
-## 2. 安装Python3和pip
+# 2. 安装Python3和pip
 sudo apt install python3 python3-pip
 
-## 3. 验证
+# 3. 验证
 python3 --version
 pip3 --version
 ```
 
 #### 2.3.2. CentOS/RHEL系统
 ```shell
-## 1. 安装EPEL仓库
+# 1. 安装EPEL仓库
 sudo yum install epel-release
 
-## 2. 安装Python
+# 2. 安装Python
 sudo yum install python3 python3-pip
 
-## 3. 验证
+# 3. 验证
 python3 --version
 ```
 

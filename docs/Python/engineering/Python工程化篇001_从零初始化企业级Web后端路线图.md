@@ -127,7 +127,7 @@ git ls-files tests
 # tests/__init__.py              ← tests 目录已被跟踪
 ```
 
-详细篇：[Python 虚拟环境和包](../python/基础篇010_Python虚拟环境和包.md)
+详细篇：[Python 虚拟环境和包](../python/基础篇012_Python虚拟环境和包.md)
 
 ### 2.2. 步骤 2：在 pyproject.toml 中配置 ruff、mypy、pytest
 
@@ -412,7 +412,7 @@ uv run my-service create-user Alice
 uv run my-service create-user Alice    # 再执行一次，预期：用户名已存在
 ```
 
-详细篇：[Python 虚拟环境和包](../python/基础篇010_Python虚拟环境和包.md)（`[project.scripts]` 一节）、[Alembic 数据库迁移](../sqlalchemy/SQLAlchemy基础篇002_Alembic数据库迁移.md)
+详细篇：[Python 虚拟环境和包](../python/基础篇012_Python虚拟环境和包.md)（`[project.scripts]` 一节）、[Alembic 数据库迁移](../sqlalchemy/SQLAlchemy基础篇002_Alembic数据库迁移.md)
 
 ### 5.3. 步骤 10：JWT 登录、刷新、注销
 
