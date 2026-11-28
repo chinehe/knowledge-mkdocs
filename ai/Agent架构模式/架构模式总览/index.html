@@ -1,0 +1,2404 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://chinehe.github.io/knowledge-mkdocs/ai/Agent%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F/%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F%E6%80%BB%E8%A7%88/">
+      
+      
+        <link rel="prev" href="../../Agent%E5%BC%80%E5%8F%91/Agent%E5%BC%80%E5%8F%91002_%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97/">
+      
+      
+        <link rel="next" href="../%E6%9C%80%E7%AE%80%E5%B7%A5%E5%85%B7%E5%BE%AA%E7%8E%AF/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>架构模式总览 - ChineHe Knowledge</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-什么是-agent-架构模式" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="ChineHe Knowledge" class="md-header__button md-logo" aria-label="ChineHe Knowledge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ChineHe Knowledge
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              架构模式总览
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Computer%26Network/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95%E6%A6%82%E8%BF%B0/" class="md-tabs__link">
+          
+  
+  
+  计算机与网络
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Golang/golang/Golang%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E7%AF%87001_Golang%E7%AE%80%E4%BB%8B/" class="md-tabs__link">
+          
+  
+  
+  Golang
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Python/python/%E5%9F%BA%E7%A1%80%E7%AF%87001_%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Python%E8%AF%AD%E8%A8%80%E6%A6%82%E5%BF%B5%E3%80%81%E5%8E%86%E5%8F%B2%E3%80%81%E7%89%B9%E6%80%A7/" class="md-tabs__link">
+          
+  
+  
+  Python
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-tabs__link">
+          
+  
+  
+  AI
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E5%89%8D%E7%AB%AF/engineering/%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87001_%E4%BB%8E%E9%9B%B6%E5%88%9D%E5%A7%8B%E5%8C%96Vue3%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%89%8D%E7%AB%AF/" class="md-tabs__link">
+          
+  
+  
+  前端
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/redis/Redis%E5%85%A5%E9%97%A8%E7%AF%87001_Redis%E7%AE%80%E4%BB%8B%E4%B8%8E%E7%89%B9%E6%80%A7/" class="md-tabs__link">
+          
+  
+  
+  数据库与缓存
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../DevOps/Docker/Docker%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/" class="md-tabs__link">
+          
+  
+  
+  DevOps
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  About
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="ChineHe Knowledge" class="md-nav__button md-logo" aria-label="ChineHe Knowledge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ChineHe Knowledge
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../Computer%26Network/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95%E6%A6%82%E8%BF%B0/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机与网络
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../Golang/golang/Golang%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E7%AF%87001_Golang%E7%AE%80%E4%BB%8B/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Golang
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../Python/python/%E5%9F%BA%E7%A1%80%E7%AF%87001_%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Python%E8%AF%AD%E8%A8%80%E6%A6%82%E5%BF%B5%E3%80%81%E5%8E%86%E5%8F%B2%E3%80%81%E7%89%B9%E6%80%A7/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI基础
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent架构模式
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent架构模式
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架构模式总览
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架构模式总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-什么是-agent-架构模式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 什么是 Agent 架构模式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-第一分野workflow-还是-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 第一分野：Workflow 还是 Agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-工作流模式预定义编排" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 工作流模式（预定义编排）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 工作流模式（预定义编排）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-提示链prompt-chaining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 提示链（Prompt Chaining）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-路由routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 路由（Routing）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-并行化parallelization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 并行化（Parallelization）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-编排者-执行者orchestrator-workers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 编排者-执行者（Orchestrator-Workers）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-评估-优化evaluator-optimizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 评估-优化（Evaluator-Optimizer）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-单-agent-自主循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 单 Agent 自主循环
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 单 Agent 自主循环">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-最简工具循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 最简工具循环
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-reactreason--act" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 ReAct（Reason + Act）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-plan-and-execute先规划后执行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Plan-and-Execute（先规划后执行）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-rewooreasoning-without-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 ReWOO（Reasoning WithOut Observation）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-llmcompiler并行-dag-调度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 LLMCompiler（并行 DAG 调度）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-reflexion反思式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Reflexion（反思式）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-self-refine--critic自我批判" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Self-Refine / CRITIC（自我批判）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-搜索增强循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 搜索增强循环
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 搜索增强循环">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-tree-of-thoughtstot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Tree-of-Thoughts（ToT）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-graph-of-thoughtsgot与-lats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Graph-of-Thoughts（GoT）与 LATS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-多-agent-编排拓扑" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 多 Agent 编排拓扑
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-决策地图与选型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 决策地图与选型
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-小结与深入索引" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 小结与深入索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E6%9C%80%E7%AE%80%E5%B7%A5%E5%85%B7%E5%BE%AA%E7%8E%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最简工具循环
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E3%80%90%E5%B0%9A%E7%A1%85%E8%B0%B7MCP%E5%AE%9E%E6%88%98%E6%8C%87%E5%8D%97%E3%80%912%E5%B0%8F%E6%97%B6%E5%AD%A6%E9%80%8FMCP%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    尚硅谷MCP实战指南学习笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%9B%B6%E5%9F%BA%E7%A1%80%E5%85%A8%E5%A5%97%E6%95%99%E7%A8%8B%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/%E5%9F%BA%E7%A1%80%E7%AF%87001_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%BC%94%E5%8F%98%E5%8F%8A%E6%A6%82%E5%BF%B5/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI大模型零基础全套教程
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../MCP/MCP001_%E5%88%9D%E5%A7%8BMCP%EF%BC%88Model%20Context%20Protocol%EF%BC%89/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../%E5%89%8D%E7%AB%AF/engineering/%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87001_%E4%BB%8E%E9%9B%B6%E5%88%9D%E5%A7%8B%E5%8C%96Vue3%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%89%8D%E7%AB%AF/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    前端
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/redis/Redis%E5%85%A5%E9%97%A8%E7%AF%87001_Redis%E7%AE%80%E4%BB%8B%E4%B8%8E%E7%89%B9%E6%80%A7/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库与缓存
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../DevOps/Docker/Docker%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-什么是-agent-架构模式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 什么是 Agent 架构模式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-第一分野workflow-还是-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 第一分野：Workflow 还是 Agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-工作流模式预定义编排" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 工作流模式（预定义编排）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 工作流模式（预定义编排）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-提示链prompt-chaining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 提示链（Prompt Chaining）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-路由routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 路由（Routing）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-并行化parallelization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 并行化（Parallelization）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-编排者-执行者orchestrator-workers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 编排者-执行者（Orchestrator-Workers）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-评估-优化evaluator-optimizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 评估-优化（Evaluator-Optimizer）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-单-agent-自主循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 单 Agent 自主循环
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 单 Agent 自主循环">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-最简工具循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 最简工具循环
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-reactreason--act" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 ReAct（Reason + Act）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-plan-and-execute先规划后执行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Plan-and-Execute（先规划后执行）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-rewooreasoning-without-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 ReWOO（Reasoning WithOut Observation）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-llmcompiler并行-dag-调度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 LLMCompiler（并行 DAG 调度）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-reflexion反思式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Reflexion（反思式）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-self-refine--critic自我批判" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Self-Refine / CRITIC（自我批判）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-搜索增强循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 搜索增强循环
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 搜索增强循环">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-tree-of-thoughtstot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Tree-of-Thoughts（ToT）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-graph-of-thoughtsgot与-lats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Graph-of-Thoughts（GoT）与 LATS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-多-agent-编排拓扑" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 多 Agent 编排拓扑
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-决策地图与选型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 决策地图与选型
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-小结与深入索引" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 小结与深入索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    AI
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Agent架构模式
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>架构模式总览</h1>
+
+<h2 id="1-什么是-agent-架构模式">1. 什么是 Agent 架构模式</h2>
+<p>同样是"让大模型做事"，组织方式可以天差地别：有的把步骤写死成一条固定流水线，有的让模型自己决定下一步、反复试错，有的拆成一群分工协作的智能体互相制衡。这些<strong>组织模型调用、工具执行与控制流的方式</strong>，统称 Agent 架构模式。</p>
+<p>为什么要专门梳理它？因为真正决定一个 Agent 系统可靠不可靠、贵不贵、好不好维护的，往往不是提示词写得多巧，而是<strong>架构选得对不对</strong>。同一个任务用错模式，可能慢十倍、贵十倍，还难调试。</p>
+<p>这些模式并不是彼此孤立的流派，而是分布在一条光谱上——从"完全由开发者掌控流程"到"完全交给模型自主决策"：</p>
+<pre class="mermaid"><code>graph LR
+    A["固定工作流&lt;br/&gt;(开发者掌控)"] --&gt; B["带分支/循环的工作流"]
+    B --&gt; C["半自主：规划+执行"]
+    C --&gt; D["自主 Agent 循环&lt;br/&gt;(模型掌控)"]
+    D --&gt; E["多 Agent 协作"]
+    style A fill:#e3f2fd
+    style E fill:#fde3e3</code></pre>
+<p>越往左越可控、可预测、好测试；越往右越灵活、越能应付没预料到的情况，但也越不可控、越贵。<strong>选架构的本质，就是在这条光谱上为你的任务找到合适的位置。</strong></p>
+<p>本文是一张全景地图：把主流模式分类、逐个讲清"是什么 / 怎么运作 / 何时用 / 代价"，并给出选型方法。每种模式的深入实现（提示词、代码、细节取舍）留给本系列后续单篇。想先补"从零手写一个最小 Agent"的动手基础，见《从零手写一个AI Agent》。</p>
+<p>一句话贯穿全文：</p>
+<blockquote>
+<p>所有架构都在回答同一个问题——<strong>"这一步、下一步，到底该干什么？"</strong> 区别只在于这个决策由谁、以什么方式做出。</p>
+</blockquote>
+<h2 id="2-第一分野workflow-还是-agent">2. 第一分野：Workflow 还是 Agent</h2>
+<p>动手挑模式前，先分清最根本的一条界线：<strong>流程是开发者预先编排好的，还是模型在运行时自己决定的？</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph WF["工作流 Workflow：路径预先编排"]
+        direction LR
+        W1[步骤1] --&gt; W2[步骤2] --&gt; W3[步骤3]
+    end
+    subgraph AG["智能体 Agent：模型自主循环"]
+        direction LR
+        A1[模型决策] --&gt; A2{要工具?}
+        A2 --&gt;|是| A3[执行并回灌] --&gt; A1
+        A2 --&gt;|否| A4[结束]
+    end</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>工作流（Workflow）</th>
+<th>智能体（Agent）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>控制流</td>
+<td><strong>开发者预先编排</strong>步骤</td>
+<td><strong>模型在循环中自主决定</strong>下一步</td>
+</tr>
+<tr>
+<td>路径</td>
+<td>固定或有限分支</td>
+<td>开放，运行时才确定</td>
+</tr>
+<tr>
+<td>优点</td>
+<td>可预测、可控、易测试、成本可估</td>
+<td>灵活，能应对没预料到的情况</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>不灵活，遇到意外就卡住</td>
+<td>不可预测，可能绕路、烧 token、难调试</td>
+</tr>
+<tr>
+<td>典型场景</td>
+<td>流程明确的自动化</td>
+<td>开放式任务、需临场判断</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最重要的经验法则</strong>：能用固定工作流解决的，就不要上自主 Agent。先问一句"这个任务的步骤是否基本确定？"——确定，就编排成工作流；只有当"步骤因输入而异、必须让模型临场判断"时，才引入自主循环。现实中大量号称"Agent"的系统，其实工作流更合适：更稳、更省、更好维护。</p>
+<p>下面三节顺着这条光谱展开：第 3 节工作流类，第 4–5 节单 Agent 自主循环，第 6 节多 Agent 编排。</p>
+<h2 id="3-工作流模式预定义编排">3. 工作流模式（预定义编排）</h2>
+<p>这一类里，模型调用被编排进固定结构，控制流由开发者掌握。它们是构建可靠系统的主力，常被低估。</p>
+<h3 id="31-提示链prompt-chaining">3.1 提示链（Prompt Chaining）</h3>
+<p>把一个任务拆成固定的几步，前一步的输出作为后一步的输入，串成一条链。可在步骤之间加"闸门"检查，不合格就提前中止。</p>
+<pre class="mermaid"><code>graph LR
+    I[输入] --&gt; S1[步骤1&lt;br/&gt;写提纲] --&gt; G{闸门校验}
+    G --&gt;|通过| S2[步骤2&lt;br/&gt;扩写正文] --&gt; S3[步骤3&lt;br/&gt;润色] --&gt; O[输出]
+    G --&gt;|不通过| X[中止/返工]</code></pre>
+<ul>
+<li><strong>适用</strong>：任务能被清晰拆成<strong>线性、固定</strong>的几步（提纲→正文→润色、抽取→转换→校验）。</li>
+<li><strong>代价</strong>：僵硬，中途无法根据情况改道；每多一步多一次延迟。</li>
+<li><strong>价值</strong>：每步更简单，模型更容易做对；闸门让错误早暴露。</li>
+</ul>
+<h3 id="32-路由routing">3.2 路由（Routing）</h3>
+<p>先用一次调用把输入分类，再分派到不同的专用处理分支。相当于给系统装一个"分诊台"。</p>
+<pre class="mermaid"><code>graph TD
+    I[输入] --&gt; R{路由/分类}
+    R --&gt;|技术问题| B1[技术处理分支]
+    R --&gt;|账单问题| B2[账单处理分支]
+    R --&gt;|闲聊| B3[通用对话分支]</code></pre>
+<ul>
+<li><strong>适用</strong>：输入种类明确、各类处理方式差异大（客服工单分流、按难度分派给不同成本的模型）。</li>
+<li><strong>代价</strong>：多一次分类调用；分类错了后面全错，所以<strong>分类准确性是命门</strong>。</li>
+<li><strong>价值</strong>：各分支可独立优化，还能把简单输入路由到便宜模型省成本。</li>
+</ul>
+<h3 id="33-并行化parallelization">3.3 并行化（Parallelization）</h3>
+<p>把可以独立进行的子任务同时跑，再汇总。两种常见形态：<strong>切分</strong>（把大任务拆成互不依赖的块并行处理）与<strong>投票</strong>（同一任务跑多次，取多数/择优）。</p>
+<pre class="mermaid"><code>graph TD
+    I[任务] --&gt; F((分发))
+    F --&gt; P1[子任务A]
+    F --&gt; P2[子任务B]
+    F --&gt; P3[子任务C]
+    P1 --&gt; J((汇总))
+    P2 --&gt; J
+    P3 --&gt; J
+    J --&gt; O[结果]</code></pre>
+<ul>
+<li><strong>适用</strong>：子任务互不依赖（并行翻译多段、多角度审查）；或想用多次采样投票提升稳健性。</li>
+<li><strong>代价</strong>：成本随并行数成倍增加；需要汇总逻辑。</li>
+<li><strong>价值</strong>：缩短总耗时；投票能显著降低偶发错误。</li>
+</ul>
+<h3 id="34-编排者-执行者orchestrator-workers">3.4 编排者-执行者（Orchestrator-Workers）</h3>
+<p>一个"编排者"动态地把任务<strong>在运行时拆解</strong>成子任务，分给执行者，再汇总结果。它和并行化的关键区别是：<strong>子任务不是预先定好的，而是模型看了输入后临时拆出来的。</strong></p>
+<pre class="mermaid"><code>graph TD
+    I[复杂任务] --&gt; O[编排者&lt;br/&gt;动态拆解]
+    O --&gt; W1[执行者1]
+    O --&gt; W2[执行者2]
+    O --&gt; W3[执行者N]
+    W1 --&gt; C[编排者汇总]
+    W2 --&gt; C
+    W3 --&gt; C
+    C --&gt; R[最终结果]</code></pre>
+<ul>
+<li><strong>适用</strong>：子任务的<strong>数量和形态无法预先知道</strong>（如"改这个需求涉及哪些文件"要先探索才知道）。</li>
+<li><strong>代价</strong>：编排者的拆解质量决定上限；多轮协调有开销。</li>
+<li><strong>注意</strong>：它已经有一点"自主"味道（拆解由模型决定），是工作流通往 Agent 的过渡形态。</li>
+</ul>
+<h3 id="35-评估-优化evaluator-optimizer">3.5 评估-优化（Evaluator-Optimizer）</h3>
+<p>一个角色负责生成，另一个角色按标准打分并给出具体反馈，循环改进直到达标或到上限。</p>
+<pre class="mermaid"><code>graph LR
+    I[任务] --&gt; G[生成者产出草稿]
+    G --&gt; E{评估者打分}
+    E --&gt;|不达标 + 反馈| G
+    E --&gt;|达标| O[交付]</code></pre>
+<ul>
+<li><strong>适用</strong>：有<strong>明确质量标准</strong>、且反馈能有效指导下一轮改写（翻译润色、按测试用例改代码、按 rubric 改写文案）。</li>
+<li><strong>代价</strong>：每轮两次调用；若评估者本身不靠谱，可能来回打转。</li>
+<li><strong>价值</strong>：把"自我改进"工程化；是单 Agent 里 Reflexion / Self-Refine 的工作流版本。</li>
+</ul>
+<h2 id="4-单-agent-自主循环">4. 单 Agent 自主循环</h2>
+<p>从这里开始进入"自主"地带：模型在一个循环里自己决定调不调工具、调哪个、何时收尾。这类是大家口中"Agent"的主体，可按"是否规划 / 是否反思 / 是否搜索"进一步分类。</p>
+<h3 id="41-最简工具循环">4.1 最简工具循环</h3>
+<p>所有自主循环的地基：调模型 → 若模型要工具就执行并把结果回灌 → 再调模型，直到它不再要工具、给出最终答案。</p>
+<pre class="mermaid"><code>graph TD
+    U[用户问题] --&gt; M[调模型&lt;br/&gt;附工具清单]
+    M --&gt; D{要调工具?}
+    D --&gt;|是| T[执行工具] --&gt; F[结果回灌进对话] --&gt; M
+    D --&gt;|否| A[输出最终答案]</code></pre>
+<ul>
+<li><strong>状态</strong>就是那条不断增长的消息列表，没有别的隐藏状态。</li>
+<li>必须有<strong>步数/预算闸</strong>兜底，否则模型可能陷入"反复调同一个工具"的死循环。</li>
+<li><strong>适用</strong>：浅任务（1–3 步工具）、路径不确定的交互式对话。</li>
+<li><strong>代价</strong>：没有全局规划，任务一长容易迷路。</li>
+</ul>
+<h3 id="42-reactreason--act">4.2 ReAct（Reason + Act）</h3>
+<p>在最简循环上加一个关键动作：<strong>每次行动前，让模型显式输出一段推理</strong>。于是轨迹变成"思考(Thought) → 行动(Action) → 观察(Observation)"的交错。</p>
+<pre class="mermaid"><code>graph LR
+    T1[思考1] --&gt; A1[行动1] --&gt; O1[观察1]
+    O1 --&gt; T2[思考2] --&gt; A2[行动2] --&gt; O2[观察2]
+    O2 --&gt; T3[思考3&lt;br/&gt;已有答案] --&gt; F[最终回答]</code></pre>
+<ul>
+<li><strong>核心价值</strong>："先想再做"让模型把下一步想清楚，多步任务正确率显著提升。</li>
+<li><strong>坐标</strong>：边做边想、依赖观察、单路径、不回头。</li>
+<li><strong>适用</strong>：路径不确定、需随机应变的任务（大多数通用助手场景）。</li>
+<li><strong>代价/短板</strong>：任务一长容易迷路、或在某一步钻牛角尖出不来——这正是下面几种架构要解决的。</li>
+</ul>
+<h3 id="43-plan-and-execute先规划后执行">4.3 Plan-and-Execute（先规划后执行）</h3>
+<p>先让模型产出一份<strong>完整的步骤清单</strong>（此时不动手），再拿着清单逐步执行，必要时回头重规划。</p>
+<pre class="mermaid"><code>graph TD
+    I[任务] --&gt; P[规划：产出完整步骤清单]
+    P --&gt; E1[执行步骤1] --&gt; E2[执行步骤2] --&gt; E3[执行步骤N]
+    E3 --&gt; C{完成?}
+    C --&gt;|否，需调整| P
+    C --&gt;|是| O[汇总输出]</code></pre>
+<ul>
+<li><strong>对比 ReAct</strong>：ReAct 走一步看一步，Plan 先有全局蓝图，更有条理、更省"每步重新思考"的调用。</li>
+<li><strong>适用</strong>：步骤多、目标明确、需要条理的任务。</li>
+<li><strong>代价</strong>：计划定死后不灵活，常要配合"重规划"；前期规划也是一次不小的调用。</li>
+</ul>
+<h3 id="44-rewooreasoning-without-observation">4.4 ReWOO（Reasoning WithOut Observation）</h3>
+<p>Plan-and-Execute 的一个省钱变体：规划阶段<strong>一次性</strong>写出带占位变量的完整计划（后一步用 <code>#E1</code> 这样的变量引用前一步结果），执行阶段按计划把工具跑完，最后用一次"求解"把结果合成答案。关键是<strong>规划时并不看中间观察结果</strong>。</p>
+<pre class="mermaid"><code>graph TD
+    I[任务] --&gt; P["规划器&lt;br/&gt;一次写出带变量的完整计划"]
+    P --&gt; W["执行器&lt;br/&gt;按计划跑各工具"]
+    W --&gt; S["求解器&lt;br/&gt;综合结果给出答案"]
+    S --&gt; O[输出]</code></pre>
+<ul>
+<li><strong>核心收益</strong>：传统 ReAct 每步都要一次 LLM 调用来决定下一步；ReWOO 把规划压成一次，<strong>大幅减少 LLM 调用次数与 token</strong>。</li>
+<li><strong>适用</strong>：工具结果<strong>不强烈影响</strong>后续该做什么的任务（步骤之间依赖清晰、可预先排好）。</li>
+<li><strong>代价</strong>：规划时看不到观察，遇到"结果出乎意料需要改道"的情况不如 ReAct 灵活。</li>
+</ul>
+<h3 id="45-llmcompiler并行-dag-调度">4.5 LLMCompiler（并行 DAG 调度）</h3>
+<p>把计划表达成一张<strong>任务依赖图（DAG）</strong>，没有依赖关系的工具调用<strong>并发执行</strong>，像编译器调度指令那样。</p>
+<pre class="mermaid"><code>graph TD
+    P[规划出任务DAG] --&gt; T1[查天气-北京]
+    P --&gt; T2[查天气-上海]
+    P --&gt; T3[查汇率]
+    T1 --&gt; J[汇总/后续依赖步骤]
+    T2 --&gt; J
+    T3 --&gt; J</code></pre>
+<ul>
+<li><strong>适用</strong>：一个任务里有<strong>多个可并行</strong>的工具调用（批量查询、多源检索）。</li>
+<li><strong>价值</strong>：在多工具场景下显著降低总延迟。</li>
+<li><strong>代价</strong>：要构建和调度 DAG，复杂度更高。</li>
+</ul>
+<h3 id="46-reflexion反思式">4.6 Reflexion（反思式）</h3>
+<p>在循环外套一层"反思记忆"：一次尝试失败后，让模型<strong>反思出一段文字教训</strong>存进记忆，带着教训重试下一轮。</p>
+<pre class="mermaid"><code>graph TD
+    A[尝试解决] --&gt; E{成功?}
+    E --&gt;|是| D[完成]
+    E --&gt;|否| R[反思失败原因&lt;br/&gt;写成教训]
+    R --&gt; M[(存入反思记忆)]
+    M --&gt; A</code></pre>
+<ul>
+<li><strong>适用</strong>：允许多次尝试、且有明确成败信号的任务（做题、通过测试、游戏通关）。</li>
+<li><strong>代价</strong>：多轮重试成本高；反思质量决定是否真能越做越好。</li>
+<li><strong>本质</strong>：把"吃一堑长一智"显式化成可带入下一轮的记忆。</li>
+</ul>
+<h3 id="47-self-refine--critic自我批判">4.7 Self-Refine / CRITIC（自我批判）</h3>
+<p>模型对自己的输出<strong>自我批判</strong>并迭代改进。CRITIC 进一步借助<strong>外部工具</strong>（检索、代码执行、计算器）来校验，而不是只靠模型自说自话。</p>
+<ul>
+<li><strong>适用</strong>：输出有改进空间、且模型/工具能判断好坏的任务（文案打磨、代码自查）。</li>
+<li><strong>代价</strong>：若没有可靠的外部校验，模型容易"自我感觉良好"地空转。</li>
+<li><strong>关系</strong>：相当于单 Agent 内部的"评估-优化"回路（见 3.5）。</li>
+</ul>
+<h2 id="5-搜索增强循环">5. 搜索增强循环</h2>
+<p>当任务很难、且候选结果可以被打分评估时，用"<strong>展开多条路径 + 评估择优</strong>"替代单路径硬走到底。</p>
+<h3 id="51-tree-of-thoughtstot">5.1 Tree-of-Thoughts（ToT）</h3>
+<p>把推理展开成一棵"想法树"：每一步生成多个候选想法，对它们评估，择优扩展，走不通就回溯。</p>
+<pre class="mermaid"><code>graph TD
+    R[问题] --&gt; A[想法A]
+    R --&gt; B[想法B]
+    R --&gt; C[想法C]
+    A --&gt; A1[A-1 ✓评分高]
+    A --&gt; A2[A-2 ✗剪枝]
+    B --&gt; B1[B-1 ✗剪枝]
+    A1 --&gt; S[最优解]
+    style A1 fill:#d7f5d7
+    style S fill:#d7f5d7</code></pre>
+<ul>
+<li><strong>适用</strong>：需要探索与试错的难题（数独、24 点、复杂规划）。</li>
+<li><strong>代价</strong>：生成 + 评估大量节点，调用成本高。</li>
+</ul>
+<h3 id="52-graph-of-thoughtsgot与-lats">5.2 Graph-of-Thoughts（GoT）与 LATS</h3>
+<ul>
+<li><strong>Graph-of-Thoughts</strong>：把树放宽成图，允许不同想法<strong>合并、复用</strong>，表达更复杂的推理拓扑（适合可拆分又可汇聚的问题）。</li>
+<li><strong>LATS（Language Agent Tree Search）</strong>：把<strong>蒙特卡洛树搜索（MCTS）</strong>思想用到 Agent 上——结合行动、观察与价值评估做树搜索与回溯，是目前最"重"的单 Agent 范式之一。</li>
+<li><strong>共同代价</strong>：调用成本<strong>成倍甚至指数增长</strong>，只在高难度、结果可验证、且值得花这个成本时才用。</li>
+</ul>
+<h2 id="6-多-agent-编排拓扑">6. 多 Agent 编排拓扑</h2>
+<p>把任务交给<strong>多个各有专长、各有独立人设</strong>的智能体协作。先立一条认知：</p>
+<blockquote>
+<p>多 Agent 不是"多一个就一定更对"。每个成员都是会犯错的模型，价值不在于某个成员绝对可靠，而在于"<strong>分工 + 制衡 + 迭代</strong>"能让系统整体逼近好结果。能单 Agent 解决就别硬拆。</p>
+</blockquote>
+<p>常见拓扑：</p>
+<pre class="mermaid"><code>graph TB
+    subgraph S1["编排者-工人"]
+        O1[编排者] --&gt; Wa[工人A]
+        O1 --&gt; Wb[工人B]
+    end
+    subgraph S2["流水线"]
+        Pa[Agent1] --&gt; Pb[Agent2] --&gt; Pc[Agent3]
+    end
+    subgraph S3["层级"]
+        H0[总管] --&gt; H1[子编排者] --&gt; H2[工人]
+    end
+    subgraph S4["群聊/辩论"]
+        G1[Agent甲] --- G2[Agent乙]
+        G2 --- G3[Agent丙]
+        G1 --- G3
+    end</code></pre>
+<ul>
+<li><strong>编排者-工人（Supervisor）</strong>：一个主控分派并汇总，工人各管专长。最常见、最好理解的起点。</li>
+<li><strong>流水线（Sequential）</strong>：Agent 按固定顺序接力，前者产出交给后者（如"研究员→写作者→审校者"）。</li>
+<li><strong>网络（Network / 对等）</strong>：Agent 之间可相互调用，拓扑最灵活，但也最易失控，需要明确约束。</li>
+<li><strong>层级（Hierarchical）</strong>：编排者下面还能挂子编排者，适合大任务的多级分解。</li>
+<li><strong>群聊 / 辩论（Group Chat / Debate）</strong>：多个 Agent 在共享对话里发言、质疑，靠观点碰撞收敛到更好答案。</li>
+<li><strong>交接（Handoff / Swarm）</strong>：当前 Agent 自主判断该把控制权"交接"给哪个更合适的同伴，而非由中心分派。</li>
+</ul>
+<p>通信也在走向标准化：Agent 间的消息传递、共享黑板（blackboard）、以及 A2A 这类跨 Agent 协议。</p>
+<h2 id="7-决策地图与选型">7. 决策地图与选型</h2>
+<p>任何架构都能用几个维度定位。记住这张表，遇到一个没见过的新架构，也能快速判断它"是哪一类、强在哪、弱在哪"：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>一端</th>
+<th>另一端</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>控制流</td>
+<td>预定义工作流</td>
+<td>模型自主循环</td>
+</tr>
+<tr>
+<td>规划时机</td>
+<td>边做边想</td>
+<td>先规划后执行</td>
+</tr>
+<tr>
+<td>是否依赖观察</td>
+<td>每步看结果再定</td>
+<td>规划时不看观察（ReWOO）</td>
+</tr>
+<tr>
+<td>是否反思</td>
+<td>单路前进</td>
+<td>失败后反思重试</td>
+</tr>
+<tr>
+<td>搜索宽度</td>
+<td>单路径</td>
+<td>多路径 + 打分（树/图搜索）</td>
+</tr>
+<tr>
+<td>并行度</td>
+<td>串行</td>
+<td>并行 DAG</td>
+</tr>
+<tr>
+<td>Agent 数量</td>
+<td>单 Agent</td>
+<td>多 Agent 协作</td>
+</tr>
+</tbody>
+</table>
+<p>把两个最关键的维度（可控性 × 复杂度）摆成 2×2，能帮你快速落位：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>低复杂度</th>
+<th>高复杂度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>偏开发者可控</strong></td>
+<td>提示链 / 路由</td>
+<td>编排者-工人 / 层级 / 并行</td>
+</tr>
+<tr>
+<td><strong>偏模型自主</strong></td>
+<td>最简循环 / ReAct</td>
+<td>规划 / 搜索 / 多 Agent 协作</td>
+</tr>
+</tbody>
+</table>
+<p>选型速查表：</p>
+<table>
+<thead>
+<tr>
+<th>任务特征</th>
+<th>推荐方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>步骤基本确定</td>
+<td>工作流（提示链 / 路由 / 并行）</td>
+</tr>
+<tr>
+<td>输入种类多、处理方式不同</td>
+<td>路由</td>
+</tr>
+<tr>
+<td>步骤因输入而异、需临场判断</td>
+<td>单 Agent 自主循环（ReAct 起步）</td>
+</tr>
+<tr>
+<td>步骤多、目标明确、要有条理</td>
+<td>规划式（Plan-and-Execute / ReWOO）</td>
+</tr>
+<tr>
+<td>多工具且可并行</td>
+<td>LLMCompiler</td>
+</tr>
+<tr>
+<td>允许多次尝试、有成败信号</td>
+<td>反思式（Reflexion）</td>
+</tr>
+<tr>
+<td>高难度、候选可评估、成本不敏感</td>
+<td>搜索式（ToT / LATS）</td>
+</tr>
+<tr>
+<td>需明确分工与制衡</td>
+<td>多 Agent（编排者-工人起步）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>实战几乎总是组合使用</strong>：用工作流搭主干、某个节点内部用自主 Agent；用规划拆大步骤、每步内部用 ReAct + 工具；多 Agent 的每个成员本身又是一个 ReAct 循环。架构不是单选题，而是积木。</p>
+<h2 id="8-小结与深入索引">8. 小结与深入索引</h2>
+<p>一条主线 + 四个要点：</p>
+<ul>
+<li><strong>主线</strong>：先分 Workflow / Agent——能固定编排就别上自主循环（更稳、更省、更好维护）。</li>
+<li>单 Agent 循环按"是否规划、是否反思、是否搜索"分成<strong>反应式 / 规划式 / 反思式 / 搜索式</strong>四类。</li>
+<li>多 Agent 是在单 Agent 之上加"分工 + 制衡 + 迭代"，不是银弹。</li>
+<li>用第 7 节的<strong>维度表</strong>给任何新架构快速定位，用<strong>选型表</strong>挑起点，再按需<strong>组合</strong>成积木。</li>
+</ul>
+<p>本系列后续会为每种模式单开一篇深入（实现要点、提示词、踩坑与取舍）。索引随写随补：</p>
+<ul>
+<li>工作流：提示链、路由、并行化、编排者-执行者、评估-优化</li>
+<li>单 Agent：ReAct、Plan-and-Execute、ReWOO、LLMCompiler、Reflexion、Self-Refine</li>
+<li>搜索：Tree-of-Thoughts、LATS</li>
+<li>多 Agent：编排者-工人、层级、群聊/辩论、交接（Handoff/Swarm）</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.path", "navigation.prune", "toc.follow", "navigation.top", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

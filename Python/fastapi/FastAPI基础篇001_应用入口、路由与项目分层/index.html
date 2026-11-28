@@ -327,7 +327,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../ai/Agent%E5%BC%80%E5%8F%91/Agent%E5%BC%80%E5%8F%91001_%E4%BB%8E%E9%9B%B6%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AAAI%20Agent/" class="md-tabs__link">
+        <a href="../../../ai/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-tabs__link">
           
   
   
@@ -765,7 +765,7 @@
   
   
   
-    <a href="../../engineering/Python%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87001_%E4%BB%8E%E9%9B%B6%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BC%81%E4%B8%9A%E7%BA%A7Web%E5%90%8E%E7%AB%AF%E8%B7%AF%E7%BA%BF%E5%9B%BE/" class="md-nav__link">
+    <a href="../../engineering/Python%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87007_Python%E9%A1%B9%E7%9B%AE%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84/" class="md-nav__link">
       
   
   
@@ -1114,6 +1114,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#45-批量操作用-post并注意字面量路径的注册顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. 批量操作用 POST，并注意字面量路径的注册顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1147,6 +1158,17 @@
     <span class="md-ellipsis">
       
         5.2. 从 ORM 对象构造响应模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-字段名以-model_-开头关闭-protected-namespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. 字段名以 model_ 开头：关闭 protected namespaces
       
     </span>
   </a>
@@ -1419,7 +1441,7 @@
   
   
   
-    <a href="../../../ai/Agent%E5%BC%80%E5%8F%91/Agent%E5%BC%80%E5%8F%91001_%E4%BB%8E%E9%9B%B6%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AAAI%20Agent/" class="md-nav__link">
+    <a href="../../../ai/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-nav__link">
       
   
   
@@ -1875,6 +1897,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#45-批量操作用-post并注意字面量路径的注册顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. 批量操作用 POST，并注意字面量路径的注册顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1908,6 +1941,17 @@
     <span class="md-ellipsis">
       
         5.2. 从 ORM 对象构造响应模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-字段名以-model_-开头关闭-protected-namespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. 字段名以 model_ 开头：关闭 protected namespaces
       
     </span>
   </a>
@@ -2448,6 +2492,41 @@ fastapi<span class="w"> </span>run<span class="w"> </span>--entrypoint<span clas
 <li><code>GET /readyz</code> 一直返回 404。</li>
 </ul>
 <p>请求路径总是以 <code>/</code> 开头，而注册的路径是字面量 <code>readyz</code>，两者永远匹配不上。排查 404 时，先打开 <code>/openapi.json</code> 或 <code>/docs</code> 看实际注册的路径。路由路径一律以 <code>/</code> 开头。</p>
+<h3 id="45-批量操作用-post并注意字面量路径的注册顺序">4.5. 批量操作用 POST，并注意字面量路径的注册顺序</h3>
+<p>批量删除这类接口，建议用 <code>POST /items/batch-delete</code> 并在请求体里传 id 列表，而不是用 <code>DELETE /items</code> 带请求体：</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ItemBatchDelete</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">uuid</span><span class="o">.</span><span class="n">UUID</span><span class="p">]</span>
+
+
+<span class="nd">@router</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/batch-delete&quot;</span><span class="p">,</span> <span class="n">summary</span><span class="o">=</span><span class="s2">&quot;批量删除&quot;</span><span class="p">,</span> <span class="n">status_code</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_204_NO_CONTENT</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">batch_delete_items</span><span class="p">(</span><span class="n">body</span><span class="p">:</span> <span class="n">ItemBatchDelete</span><span class="p">,</span> <span class="n">service</span><span class="p">:</span> <span class="n">ItemServiceDep</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">await</span> <span class="n">service</span><span class="o">.</span><span class="n">delete_many</span><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">ids</span><span class="p">)</span>
+</code></pre></div>
+<p>选 <code>POST</code> 而不是 <code>DELETE</code> 有两个原因：</p>
+<table>
+<thead>
+<tr>
+<th>原因</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DELETE 携带请求体不可靠</td>
+<td>HTTP 规范对 <code>DELETE</code> 请求体的语义未定义，部分代理、网关、负载均衡器会直接丢弃 <code>DELETE</code> 的请求体，到达应用时 id 列表已经为空</td>
+</tr>
+<tr>
+<td>避免与单条删除混淆</td>
+<td>批量删除作用于集合，单条删除是 <code>DELETE /items/{id}</code>，用不同的方法和路径区分，语义更清晰</td>
+</tr>
+</tbody>
+</table>
+<p><strong>坑：字面量路径被路径参数吞掉。</strong></p>
+<ul>
+<li><strong>现象</strong>：<code>/items/batch-delete</code> 和 <code>/items/{id}</code> 都是 <code>POST</code> 方法时，请求 <code>/items/batch-delete</code> 可能没有命中批量删除，而是被当成 <code>id = "batch-delete"</code> 去匹配 <code>/items/{id}</code>。若 <code>{id}</code> 声明为 <code>uuid.UUID</code> 等带类型的参数，<code>"batch-delete"</code> 解析失败，直接返回 422。</li>
+<li><strong>原因</strong>：FastAPI 按<strong>注册顺序</strong>匹配路由，先注册的先匹配。如果 <code>/items/{id}</code> 注册在前，<code>batch-delete</code> 会先落进这个路径参数。</li>
+<li><strong>做法</strong>：把字面量路径（<code>/items/batch-delete</code>）注册在路径参数路径（<code>/items/{id}</code>）<strong>之前</strong>。同一文件里按这个顺序声明即可——固定字面量的路由写在带 <code>{...}</code> 的路由上面。</li>
+</ul>
 <h2 id="5-返回类型注解即响应模型">5. 返回类型注解即响应模型</h2>
 <h3 id="51-用返回类型声明响应">5.1. 用返回类型声明响应</h3>
 <div class="highlight"><pre><span></span><code><span class="nd">@router</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/me&quot;</span><span class="p">,</span> <span class="n">summary</span><span class="o">=</span><span class="s2">&quot;当前登录用户&quot;</span><span class="p">,</span> <span class="n">responses</span><span class="o">=</span><span class="n">_UNAUTHORIZED</span><span class="p">)</span>
@@ -2489,6 +2568,24 @@ fastapi<span class="w"> </span>run<span class="w"> </span>--entrypoint<span clas
     <span class="n">created_at</span><span class="p">:</span> <span class="n">datetime</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="n">UserResponse</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>   <span class="c1"># user 是 ORM 对象</span>
+</code></pre></div>
+<h3 id="53-字段名以-model_-开头关闭-protected-namespaces">5.3. 字段名以 model_ 开头：关闭 protected namespaces</h3>
+<p>Pydantic v2 默认把 <code>model_</code> 当作受保护的命名空间（protected namespace），因为 <code>model_validate</code>、<code>model_dump</code>、<code>model_config</code> 等都是模型自身的方法和属性。当 schema 里出现以 <code>model_</code> 开头的字段名（如 <code>model_name</code>、<code>model_id</code>）时，会收到类似下面的告警：</p>
+<div class="highlight"><pre><span></span><code>Field &quot;model_name&quot; has conflict with protected namespace &quot;model_&quot;.
+</code></pre></div>
+<p>在该 schema 上设置 <code>model_config = ConfigDict(protected_namespaces=())</code>（传入空元组），即可关闭这项保护，告警消失：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">ConfigDict</span><span class="p">,</span> <span class="n">Field</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LLMModelCreate</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="c1"># 字段名以 model_ 开头，关闭 protected namespace 保护，否则产生告警</span>
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">protected_namespaces</span><span class="o">=</span><span class="p">())</span>
+
+    <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+    <span class="n">display_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</code></pre></div>
+<p>如果同一个 schema 还需要从 ORM 对象构造，两项配置写在同一个 <code>ConfigDict</code> 里即可：</p>
+<div class="highlight"><pre><span></span><code><span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">from_attributes</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">protected_namespaces</span><span class="o">=</span><span class="p">())</span>
 </code></pre></div>
 <h2 id="6-生产环境关闭接口文档">6. 生产环境关闭接口文档</h2>
 <p>FastAPI 默认提供三个文档相关的地址：</p>

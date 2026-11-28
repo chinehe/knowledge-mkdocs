@@ -1,0 +1,2652 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://chinehe.github.io/knowledge-mkdocs/Python/python/%E5%9F%BA%E7%A1%80%E7%AF%87007_Python%E5%87%BD%E6%95%B0/">
+      
+      
+        <link rel="prev" href="../%E5%9F%BA%E7%A1%80%E7%AF%87006_Python%E6%B5%81%E7%A8%8B%E6%8E%A7%E5%88%B6/">
+      
+      
+        <link rel="next" href="../%E5%9F%BA%E7%A1%80%E7%AF%87008_Python%E8%BE%93%E5%85%A5%E4%B8%8E%E8%BE%93%E5%87%BA/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>函数 - ChineHe Knowledge</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-定义与调用" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="ChineHe Knowledge" class="md-header__button md-logo" aria-label="ChineHe Knowledge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ChineHe Knowledge
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              函数
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Computer%26Network/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95%E6%A6%82%E8%BF%B0/" class="md-tabs__link">
+          
+  
+  
+  计算机与网络
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Golang/golang/Golang%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E7%AF%87001_Golang%E7%AE%80%E4%BB%8B/" class="md-tabs__link">
+          
+  
+  
+  Golang
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87001_%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Python%E8%AF%AD%E8%A8%80%E6%A6%82%E5%BF%B5%E3%80%81%E5%8E%86%E5%8F%B2%E3%80%81%E7%89%B9%E6%80%A7/" class="md-tabs__link">
+          
+  
+  
+  Python
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../ai/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-tabs__link">
+          
+  
+  
+  AI
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E5%89%8D%E7%AB%AF/engineering/%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87001_%E4%BB%8E%E9%9B%B6%E5%88%9D%E5%A7%8B%E5%8C%96Vue3%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%89%8D%E7%AB%AF/" class="md-tabs__link">
+          
+  
+  
+  前端
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/redis/Redis%E5%85%A5%E9%97%A8%E7%AF%87001_Redis%E7%AE%80%E4%BB%8B%E4%B8%8E%E7%89%B9%E6%80%A7/" class="md-tabs__link">
+          
+  
+  
+  数据库与缓存
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../DevOps/Docker/Docker%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/" class="md-tabs__link">
+          
+  
+  
+  DevOps
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  About
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="ChineHe Knowledge" class="md-nav__button md-logo" aria-label="ChineHe Knowledge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ChineHe Knowledge
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../Computer%26Network/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95%E6%A6%82%E8%BF%B0/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机与网络
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../Golang/golang/Golang%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E7%AF%87001_Golang%E7%AE%80%E4%BB%8B/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Golang
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    语言基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87001_%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Python%E8%AF%AD%E8%A8%80%E6%A6%82%E5%BF%B5%E3%80%81%E5%8E%86%E5%8F%B2%E3%80%81%E7%89%B9%E6%80%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言概念、历史与特性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87002_Python%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装与开发环境
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87003_Python%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基础语法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87004_Python%E5%9F%BA%E6%9C%AC%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基本数据类型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87005_Python%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87006_Python%E6%B5%81%E7%A8%8B%E6%8E%A7%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    流程控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    函数
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-定义与调用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 定义与调用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-返回值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 返回值
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 返回值">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-多返回值本质是返回元组" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. 多返回值（本质是返回元组）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-参数体系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 参数体系
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 参数体系">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-位置参数与关键字参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. 位置参数与关键字参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-默认值参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. 默认值参数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2. 默认值参数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#和函数重载的关系给有-java--c-背景的读者" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        和“函数重载”的关系（给有 Java / C++ 背景的读者）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-args收集多余的位置参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. *args：收集多余的位置参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-kwargs收集多余的关键字参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. **kwargs：收集多余的关键字参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-keyword-only-参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. keyword-only 参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-positional-only-参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. positional-only 参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-完整的参数顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. 完整的参数顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-调用时解包" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8. 调用时解包
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-文档字符串" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 文档字符串
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-类型注解入门" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 类型注解入门
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-作用域与闭包" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 作用域与闭包
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 作用域与闭包">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-legb-查找规则" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. LEGB 查找规则
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-坑函数内赋值默认创建局部变量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. 坑：函数内赋值默认创建局部变量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-global-与-nonlocal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. global 与 nonlocal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-闭包" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. 闭包
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-lambda-匿名函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. lambda 匿名函数
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#常见陷阱" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见陷阱
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见陷阱">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-可变默认参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 可变默认参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-用类替代全局变量滥用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 用类替代全局变量滥用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-函数会修改传入的可变参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 函数会修改传入的可变参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87008_Python%E8%BE%93%E5%85%A5%E4%B8%8E%E8%BE%93%E5%87%BA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    输入与输出
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87009_Python%E9%94%99%E8%AF%AF%E4%B8%8E%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    错误与异常处理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87010_Python%E7%B1%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面向对象（类）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87011_Python%E6%A8%A1%E5%9D%97%E3%80%81%E5%8C%85%E4%B8%8E%E6%A0%87%E5%87%86%E5%BA%93/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模块、包与标准库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87012_Python%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E5%92%8C%E5%8C%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    虚拟环境与包管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../engineering/Python%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87007_Python%E9%A1%B9%E7%9B%AE%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程化
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../fastapi/FastAPI%E5%9F%BA%E7%A1%80%E7%AF%87001_%E5%BA%94%E7%94%A8%E5%85%A5%E5%8F%A3%E3%80%81%E8%B7%AF%E7%94%B1%E4%B8%8E%E9%A1%B9%E7%9B%AE%E5%88%86%E5%B1%82/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastAPI框架
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../sqlalchemy/SQLAlchemy%E5%9F%BA%E7%A1%80%E7%AF%87001_%E5%BC%82%E6%AD%A5%E5%BC%95%E6%93%8E%E3%80%81%E4%BC%9A%E8%AF%9D%E4%B8%8E%E6%A8%A1%E5%9E%8B%E5%AE%9A%E4%B9%89/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQLAlchemy
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../ai/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../%E5%89%8D%E7%AB%AF/engineering/%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87001_%E4%BB%8E%E9%9B%B6%E5%88%9D%E5%A7%8B%E5%8C%96Vue3%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%89%8D%E7%AB%AF/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    前端
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/redis/Redis%E5%85%A5%E9%97%A8%E7%AF%87001_Redis%E7%AE%80%E4%BB%8B%E4%B8%8E%E7%89%B9%E6%80%A7/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库与缓存
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../DevOps/Docker/Docker%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-定义与调用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 定义与调用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-返回值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 返回值
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 返回值">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-多返回值本质是返回元组" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. 多返回值（本质是返回元组）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-参数体系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 参数体系
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 参数体系">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-位置参数与关键字参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. 位置参数与关键字参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-默认值参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. 默认值参数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2. 默认值参数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#和函数重载的关系给有-java--c-背景的读者" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        和“函数重载”的关系（给有 Java / C++ 背景的读者）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-args收集多余的位置参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. *args：收集多余的位置参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-kwargs收集多余的关键字参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. **kwargs：收集多余的关键字参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-keyword-only-参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. keyword-only 参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-positional-only-参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. positional-only 参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-完整的参数顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. 完整的参数顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-调用时解包" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8. 调用时解包
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-文档字符串" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 文档字符串
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-类型注解入门" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 类型注解入门
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-作用域与闭包" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 作用域与闭包
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 作用域与闭包">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-legb-查找规则" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. LEGB 查找规则
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-坑函数内赋值默认创建局部变量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. 坑：函数内赋值默认创建局部变量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-global-与-nonlocal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. global 与 nonlocal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-闭包" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. 闭包
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-lambda-匿名函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. lambda 匿名函数
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#常见陷阱" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见陷阱
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见陷阱">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-可变默认参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 可变默认参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-用类替代全局变量滥用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 用类替代全局变量滥用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-函数会修改传入的可变参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 函数会修改传入的可变参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87001_%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Python%E8%AF%AD%E8%A8%80%E6%A6%82%E5%BF%B5%E3%80%81%E5%8E%86%E5%8F%B2%E3%80%81%E7%89%B9%E6%80%A7/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Python
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87001_%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Python%E8%AF%AD%E8%A8%80%E6%A6%82%E5%BF%B5%E3%80%81%E5%8E%86%E5%8F%B2%E3%80%81%E7%89%B9%E6%80%A7/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    语言基础
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>函数</h1>
+
+<blockquote>
+<p>本篇讲函数：定义与调用、返回值、完整的参数体系（默认值、<code>*args</code>、<code>**kwargs</code>、keyword-only、positional-only）、文档字符串、类型注解、作用域与闭包、<code>lambda</code>，以及几个高频踩坑点。</p>
+</blockquote>
+<p>Python 的函数和 C / Java / Go 在“怎么传参”上差别最大：它同时支持按位置传、按名字传、默认值、收集任意多个参数等多种形态，因此一个函数就能支持丰富的可选参数和多种调用写法。</p>
+<h2 id="1-定义与调用">1. 定义与调用</h2>
+<p>用 <code>def</code> 定义函数，函数名后跟参数列表，冒号 <code>:</code> 之后缩进写函数体：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;你好，</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">greet</span><span class="p">(</span><span class="s2">&quot;Tom&quot;</span><span class="p">))</span>        <span class="c1"># 你好，Tom</span>
+</code></pre></div>
+<p>和 C / Java / Go 不同，参数默认不写类型（可选加注解，见 §5），靠缩进划分函数体，没有 <code>{}</code>。</p>
+<p>Python 的函数是<strong>一等对象</strong>：可以赋值给变量、放进容器、当参数传给别的函数、也可以当返回值。这是后面闭包和装饰器的基础。</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">shout</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+<span class="n">f</span> <span class="o">=</span> <span class="n">shout</span>                  <span class="c1"># 把函数本身赋值给变量（注意没有括号）</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">))</span>          <span class="c1"># HELLO</span>
+</code></pre></div>
+<h2 id="2-返回值">2. 返回值</h2>
+<p>用 <code>return</code> 返回结果。如果函数没有 <code>return</code>，或只写了 <code>return</code> 不带值，返回的是 <code>None</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">no_return</span><span class="p">():</span>
+    <span class="k">pass</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bare_return</span><span class="p">():</span>
+    <span class="k">return</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">no_return</span><span class="p">())</span>         <span class="c1"># None</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bare_return</span><span class="p">())</span>       <span class="c1"># None</span>
+</code></pre></div>
+<p>对照 Java / Go 必须声明返回类型，Python 不声明，返回什么类型都行，什么都不返回就是 <code>None</code>。</p>
+<h3 id="21-多返回值本质是返回元组">2.1. 多返回值（本质是返回元组）</h3>
+<p>Python 支持“多返回值”，和 Go 类似，但机制是：把多个值打包成一个<strong>元组</strong>返回，再在接收处解包。</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">min_max</span><span class="p">(</span><span class="n">nums</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">nums</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span>    <span class="c1"># 实际返回元组 (最小值, 最大值)</span>
+
+<span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">min_max</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>  <span class="c1"># 解包接收</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>                      <span class="c1"># 1 5</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">min_max</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>        <span class="c1"># 不解包，拿到的就是一个元组</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>                      <span class="c1"># (1, 4)</span>
+</code></pre></div>
+<h2 id="3-参数体系">3. 参数体系</h2>
+<p>这是函数这一章的重点。Python 的传参方式远比 C / Java / Go 灵活，下面逐类讲。</p>
+<h3 id="31-位置参数与关键字参数">3.1. 位置参数与关键字参数</h3>
+<p>同一个函数，调用时既能按位置传，也能按参数名传（关键字传参）：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">/</span> <span class="n">b</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">divide</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>       <span class="c1"># 位置传参：a=10, b=2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">divide</span><span class="p">(</span><span class="n">b</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>   <span class="c1"># 关键字传参：用名字指定，顺序随意</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">divide</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>     <span class="c1"># 混用：位置实参必须在关键字实参前面</span>
+</code></pre></div>
+<p>关键字传参是 Python 特有的便利，调用处可读性更高、顺序无所谓。规则：<strong>位置实参必须写在关键字实参前面</strong>，像 <code>divide(a=10, 2)</code> 这样会直接报语法错误。</p>
+<h3 id="32-默认值参数">3.2. 默认值参数</h3>
+<p>给参数设默认值，调用时可以省略：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">greeting</span><span class="o">=</span><span class="s2">&quot;你好&quot;</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">greeting</span><span class="si">}</span><span class="s2">，</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">greet</span><span class="p">(</span><span class="s2">&quot;Tom&quot;</span><span class="p">))</span>                  <span class="c1"># 你好，Tom</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">greet</span><span class="p">(</span><span class="s2">&quot;Tom&quot;</span><span class="p">,</span> <span class="s2">&quot;早上好&quot;</span><span class="p">))</span>         <span class="c1"># 早上好，Tom</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">greet</span><span class="p">(</span><span class="s2">&quot;Tom&quot;</span><span class="p">,</span> <span class="n">greeting</span><span class="o">=</span><span class="s2">&quot;晚上好&quot;</span><span class="p">))</span>  <span class="c1"># 晚上好，Tom</span>
+</code></pre></div>
+<p>规则：<strong>有默认值的参数必须排在没有默认值的参数后面</strong>。</p>
+<blockquote>
+<p>⚠️ 默认值如果是列表、字典这类可变对象，会埋下一个经典的 bug，详见文末“常见陷阱”。</p>
+</blockquote>
+<h4 id="和函数重载的关系给有-java--c-背景的读者">和“函数重载”的关系（给有 Java / C++ 背景的读者）</h4>
+<p>函数重载指<strong>同名、不同参数列表（个数或类型），由编译器在调用处按实参匹配选中哪一个函数体</strong>。它通常服务两类需求：</p>
+<ul>
+<li><strong>(a) 按参数类型 / 个数提供不同的实现</strong>（如 <code>area(Circle)</code> 与 <code>area(Rect)</code> 是两套逻辑）；</li>
+<li><strong>(b) 提供可选参数、多种调用形态的便利重载</strong>（如 <code>connect(host)</code> 与 <code>connect(host, timeout)</code>，往往只是带默认值地转调）。</li>
+</ul>
+<p>Python <strong>不支持函数重载</strong>（同名函数后定义的会覆盖先定义的），这两类需求分别用别的方式表达：</p>
+<ul>
+<li>对 (b)，用默认值 + <code>*args</code> / <code>**kwargs</code> 在<strong>同一个函数</strong>里实现，无需写多个重载；</li>
+<li>对 (a)，靠运行时 <code>isinstance</code> 分支判断，或标准库的 <code>functools.singledispatch</code> 做分派。</li>
+</ul>
+<blockquote>
+<p>注意：默认值和重载机制上不是一回事——重载是“多个函数体按签名静态选择”，默认值是“一个函数体 + 可选参数”，只能覆盖 (b) 这类场景，覆盖不了 (a)。另有 <code>typing.overload</code>，但它只是给类型检查器声明多个签名用，不产生运行时分派。</p>
+</blockquote>
+<p>Go 则两者都不支持（既无重载也无默认参数），(b) 类需求靠可变参数 <code>...T</code> 或“选项结构体 / 函数式选项模式”，(a) 类靠类型断言或接口。</p>
+<h3 id="33-args收集多余的位置参数">3.3. *args：收集多余的位置参数</h3>
+<p>参数名前加一个 <code>*</code>，会把调用时多出来的位置实参打包成一个<strong>元组</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>            <span class="c1"># 是个元组</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>      <span class="c1"># args = (1, 2, 3) -&gt; 6</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">())</span>             <span class="c1"># args = () -&gt; 0</span>
+</code></pre></div>
+<p>概念等同于 Go 的 <code>func total(args ...int)</code>、Java 的 <code>int... args</code>。</p>
+<h3 id="34-kwargs收集多余的关键字参数">3.4. **kwargs：收集多余的关键字参数</h3>
+<p>参数名前加两个 <code>*</code>，会把多出来的关键字实参打包成一个<strong>字典</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">config</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>          <span class="c1"># 是个字典</span>
+
+<span class="n">config</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">8080</span><span class="p">)</span>
+<span class="c1"># {&#39;host&#39;: &#39;localhost&#39;, &#39;port&#39;: 8080}</span>
+</code></pre></div>
+<p><code>args</code> / <code>kwargs</code> 是约定俗成的名字（来自 arguments / keyword arguments），照用即可。</p>
+<h3 id="35-keyword-only-参数">3.5. keyword-only 参数</h3>
+<p>在参数列表里单独放一个 <code>*</code>，它<strong>后面</strong>的参数只能用关键字方式传，不能按位置传。常用于强制调用处写清参数名、避免位置混淆：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">connect</span><span class="p">(</span><span class="n">host</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">retries</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">host</span><span class="p">,</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">retries</span><span class="p">)</span>
+
+<span class="n">connect</span><span class="p">(</span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>      <span class="c1"># OK</span>
+<span class="c1"># connect(&quot;localhost&quot;, 10)            # 报错：10 无法按位置传给 timeout</span>
+</code></pre></div>
+<h3 id="36-positional-only-参数">3.6. positional-only 参数</h3>
+<p>在参数列表里放一个 <code>/</code>，它<strong>前面</strong>的参数只能按位置传，不能用关键字（Python 3.8+）。自己写得少，但阅读标准库或 C 实现的函数签名时会遇到：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">power</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">exp</span><span class="p">,</span> <span class="o">/</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">base</span> <span class="o">**</span> <span class="n">exp</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">power</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>         <span class="c1"># OK -&gt; 8</span>
+<span class="c1"># power(base=2, exp=3)     # 报错：base/exp 是 positional-only</span>
+</code></pre></div>
+<h3 id="37-完整的参数顺序">3.7. 完整的参数顺序</h3>
+<p>全部形态一起用时，顺序是固定的：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">pos_only</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="n">normal</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">kw_only</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="o">...</span>
+<span class="c1"># positional-only / 普通参数 / *收集位置 / keyword-only / **收集关键字</span>
+</code></pre></div>
+<h3 id="38-调用时解包">3.8. 调用时解包</h3>
+<p>调用时用 <code>*</code> 把一个序列拆成位置实参，用 <code>**</code> 把一个字典拆成关键字实参（和定义时的收集正好相反）：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span>
+
+<span class="n">args</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">))</span>                  <span class="c1"># 相当于 add(1, 2, 3) -&gt; 6</span>
+
+<span class="n">kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;c&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">))</span>               <span class="c1"># 相当于 add(a=1, b=2, c=3) -&gt; 6</span>
+</code></pre></div>
+<h2 id="4-文档字符串">4. 文档字符串</h2>
+<p>函数体第一行的字符串字面量是<strong>文档字符串</strong>（docstring），一般用三引号写，描述函数用途。它会被存到 <code>函数.__doc__</code>，也是内置 <code>help()</code> 的来源：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;返回 a 和 b 的和。&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">add</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span>         <span class="c1"># 返回 a 和 b 的和。</span>
+</code></pre></div>
+<p>对照 Go 的 <code>//</code> 文档注释、Java 的 Javadoc——Python 的 docstring 是语言内建、能在<strong>运行时</strong>读到的对象属性。</p>
+<h2 id="5-类型注解入门">5. 类型注解入门</h2>
+<p>Python 是动态类型，但可以给参数和返回值加<strong>类型注解</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">multiply</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>
+</code></pre></div>
+<p><code>a: int</code> 是参数注解，<code>-&gt; int</code> 是返回值注解，语义上类似 Go 的 <code>func multiply(a int, b int) int</code>。</p>
+<p>关键区别：<strong>注解默认不强制</strong>，运行时不检查类型，传错类型也不会报错，它是给人看、给 IDE 和 <code>mypy</code> / <code>pyright</code> 这类静态检查工具用的。</p>
+<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">multiply</span><span class="p">(</span><span class="s2">&quot;ab&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>   <span class="c1"># 居然能跑，输出 ababab（字符串重复 3 次）</span>
+</code></pre></div>
+<p>变量和函数注解的基础用法见《基础语法》的“类型提示”一节；泛型、<code>Optional</code>、<code>Protocol</code>、<code>dataclass</code> 等深入内容见进阶篇的类型注解专题。建议从一开始就坚持写注解，把静态语言的安全感带进来。</p>
+<h2 id="6-作用域与闭包">6. 作用域与闭包</h2>
+<blockquote>
+<p>《基础语法》篇已给出 <code>global</code> / <code>nonlocal</code> / LEGB 的入门示例，这里补充赋值引发的陷阱与闭包。</p>
+</blockquote>
+<h3 id="61-legb-查找规则">6.1. LEGB 查找规则</h3>
+<p>用到一个变量名时，Python 按从里到外的顺序查找，找到就停：</p>
+<ul>
+<li><strong>L</strong>ocal —— 当前函数内部</li>
+<li><strong>E</strong>nclosing —— 外层（嵌套）函数</li>
+<li><strong>G</strong>lobal —— 当前模块顶层</li>
+<li><strong>B</strong>uilt-in —— 内置名字（<code>print</code>、<code>len</code>、<code>range</code> 等）</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="s2">&quot;global&quot;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">outer</span><span class="p">():</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="s2">&quot;enclosing&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inner</span><span class="p">():</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="s2">&quot;local&quot;</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>           <span class="c1"># 先找 Local -&gt; local</span>
+    <span class="n">inner</span><span class="p">()</span>
+
+<span class="n">outer</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="62-坑函数内赋值默认创建局部变量">6.2. 坑：函数内赋值默认创建局部变量</h3>
+<p>对 C / Java / Go 背景的人最反直觉的一点：<strong>只要在函数里对某个名字赋值，Python 就把它当成局部变量</strong>，哪怕外层有同名变量。</p>
+<ul>
+<li><strong>现象</strong>：想在函数里累加一个全局变量，却报 <code>UnboundLocalError</code>。</li>
+<li><strong>原因</strong>：函数里出现了 <code>count = ...</code>，Python 在编译期就判定 <code>count</code> 是局部变量；而 <code>count += 1</code> 需要先读 <code>count</code>，此时局部的还没赋值，于是报错。</li>
+<li><strong>解决</strong>：若确实要修改外层变量，用 <code>global</code> / <code>nonlocal</code> 显式声明（见下）；只读不赋值则不受影响。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>           <span class="c1"># 只读：OK，按 LEGB 找到全局的 0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bad_increment</span><span class="p">():</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>      <span class="c1"># UnboundLocalError：count 被判定为局部，却在赋值前就被读取</span>
+</code></pre></div>
+<h3 id="63-global-与-nonlocal">6.3. global 与 nonlocal</h3>
+<p><code>global</code> 声明“我要修改的是全局变量”：</p>
+<div class="highlight"><pre><span></span><code><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">increment</span><span class="p">():</span>
+    <span class="k">global</span> <span class="n">count</span>           <span class="c1"># 指模块全局的 count</span>
+    <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="n">increment</span><span class="p">()</span>
+<span class="n">increment</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>               <span class="c1"># 2</span>
+</code></pre></div>
+<p><code>nonlocal</code> 声明“我要修改的是外层函数的变量”（不是全局）：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">counter</span><span class="p">():</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inc</span><span class="p">():</span>
+        <span class="k">nonlocal</span> <span class="n">n</span>         <span class="c1"># 指 counter 里的 n，而非新建局部变量</span>
+        <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="n">inc</span>
+</code></pre></div>
+<blockquote>
+<p>对照：没有 <code>global</code> / <code>nonlocal</code> 时，函数内对变量赋值永远是新建局部变量。C / Java / Go 靠作用域块天然可见、可直接改外层变量；Python 必须显式声明才能“改”外层，否则只能“读”。</p>
+</blockquote>
+<h3 id="64-闭包">6.4. 闭包</h3>
+<p>上面的 <code>counter</code> 就是一个<strong>闭包</strong>：内层函数 <code>inc</code> 记住并持续访问外层函数的变量 <code>n</code>，即使 <code>counter</code> 已经返回。每次调用返回的函数时，<code>n</code> 还在、还能继续累加——<code>n</code> 被 <code>inc</code> “捕获”了。</p>
+<div class="highlight"><pre><span></span><code><span class="n">c</span> <span class="o">=</span> <span class="n">counter</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">(),</span> <span class="n">c</span><span class="p">(),</span> <span class="n">c</span><span class="p">())</span>       <span class="c1"># 1 2 3</span>
+
+<span class="n">c2</span> <span class="o">=</span> <span class="n">counter</span><span class="p">()</span>             <span class="c1"># 全新的闭包，有独立的 n</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c2</span><span class="p">())</span>                <span class="c1"># 1（不受 c 影响）</span>
+</code></pre></div>
+<p>闭包是后面<strong>装饰器</strong>的基础。对照 Go / Java 的闭包（匿名函数捕获外部变量），概念一致，Python 的特别之处在于“修改被捕获的变量需要 <code>nonlocal</code>”。</p>
+<h2 id="7-lambda-匿名函数">7. lambda 匿名函数</h2>
+<p><code>lambda</code> 是写在一行里的小函数：没有名字、没有 <code>def</code>、没有 <code>return</code>，冒号后那个表达式的值就是返回值。</p>
+<div class="highlight"><pre><span></span><code><span class="n">square</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">square</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>           <span class="c1"># 25</span>
+</code></pre></div>
+<p>它等价于：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">square</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span>
+</code></pre></div>
+<p>语法是 <code>lambda 参数列表: 表达式</code>。参数可以多个、可带默认值，但<strong>函数体只能是一个表达式</strong>（不能写多条语句或 <code>if</code> / <code>for</code> 块，只能用三元表达式那种）：</p>
+<div class="highlight"><pre><span></span><code><span class="n">add</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>                        <span class="c1"># 7</span>
+
+<span class="n">sign</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="s2">&quot;正&quot;</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">&quot;非正&quot;</span>   <span class="c1"># 可以用三元表达式</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sign</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>                         <span class="c1"># 非正</span>
+</code></pre></div>
+<p>它真正的用武之地是“某个函数要你传一个函数进去”时，就地写一个小函数，最常见的是 <code>sorted</code> / <code>max</code> / <code>min</code> 的 <code>key</code> 参数：</p>
+<div class="highlight"><pre><span></span><code><span class="n">people</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">&quot;Tom&quot;</span><span class="p">,</span> <span class="mi">18</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;Jerry&quot;</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;Spike&quot;</span><span class="p">,</span> <span class="mi">12</span><span class="p">)]</span>
+
+<span class="n">people</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>         <span class="c1"># 按元组第 2 项（年龄）排序</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">people</span><span class="p">)</span>                           <span class="c1"># [(&#39;Spike&#39;, 12), (&#39;Tom&#39;, 18), (&#39;Jerry&#39;, 25)]</span>
+
+<span class="n">oldest</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">people</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">oldest</span><span class="p">)</span>                           <span class="c1"># (&#39;Jerry&#39;, 25)</span>
+</code></pre></div>
+<p>这里 <code>key=lambda p: p[1]</code> 表示“拿每个元素的第 2 项作为排序依据”。对照 Go 的 <code>sort.Slice</code>、Java 的 <code>Comparator.comparing(...)</code>，思路一致，<code>lambda</code> 让它更简短。</p>
+<blockquote>
+<p>什么时候别用 lambda：逻辑稍复杂、需要复用、或需要名字和文档时，老老实实用 <code>def</code>。PEP 8 也不建议把 lambda 赋值给变量当普通函数用（上面 <code>square = lambda ...</code> 只为演示等价性）。lambda 的舞台是“当参数的一次性小函数”。</p>
+</blockquote>
+<h2 id="常见陷阱">常见陷阱</h2>
+<h3 id="1-可变默认参数">1. 可变默认参数</h3>
+<p>默认参数的值在<strong>函数定义时只创建一次</strong>，之后每次调用都复用同一个对象。如果默认值是列表、字典这类可变对象，多次调用会相互影响，造成意料之外的累积。</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># ❌ 错误示例：默认值是可变的列表</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_item</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="p">[]):</span>   <span class="c1"># 危险！</span>
+    <span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">items</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">add_item</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>   <span class="c1"># [1]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add_item</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>   <span class="c1"># [1, 2]  —— 第二次调用竟然带着上次的结果！</span>
+
+<span class="c1"># ✅ 正确做法：默认值用 None，在函数内部再创建新列表</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_item</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">items</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">items</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">add_item</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>   <span class="c1"># [1]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add_item</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>   <span class="c1"># [2]</span>
+</code></pre></div>
+<blockquote>
+<p>这里 <code>if items is None:</code> 必须用 <code>is None</code> 精确判断“调用方没传”，不能用 <code>if not items:</code>——否则调用方故意传一个空列表 <code>[]</code> 时，也会被误当成“没传”而替换掉。</p>
+</blockquote>
+<h3 id="2-用类替代全局变量滥用">2. 用类替代全局变量滥用</h3>
+<p>函数内部用 <code>global</code> 修改全局变量，会让状态散落在各处、难以追踪和测试。需要维护状态时，优先用类把状态和操作封装到一起。</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># ❌ 不推荐：用全局变量维护状态</span>
+<span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">increment</span><span class="p">():</span>
+    <span class="k">global</span> <span class="n">counter</span>
+    <span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="c1"># ✅ 更好的做法：用类封装状态</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Counter</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">increment</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+</code></pre></div>
+<h3 id="3-函数会修改传入的可变参数">3. 函数会修改传入的可变参数</h3>
+<p>参数传递传的是对象引用。把列表、字典这类<strong>可变对象</strong>传进函数，在函数里修改它，会直接影响到外面的原对象。</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 直接修改会影响原列表</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">modify_list</span><span class="p">(</span><span class="n">lst</span><span class="p">):</span>
+    <span class="n">lst</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="n">my_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">modify_list</span><span class="p">(</span><span class="n">my_list</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">my_list</span><span class="p">)</span>   <span class="c1"># [1, 2, 3, 4]  —— 原列表被改了</span>
+
+<span class="c1"># 若不想影响原对象，先复制一份再操作</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">modify_list_safe</span><span class="p">(</span><span class="n">lst</span><span class="p">):</span>
+    <span class="n">new_list</span> <span class="o">=</span> <span class="n">lst</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">new_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">new_list</span>
+</code></pre></div>
+<blockquote>
+<p>可变 / 不可变的概念见《基本数据类型》篇；容器的引用与复制见《数据结构》篇。</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.path", "navigation.prune", "toc.follow", "navigation.top", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

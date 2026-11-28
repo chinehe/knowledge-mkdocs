@@ -327,7 +327,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../ai/Agent%E5%BC%80%E5%8F%91/Agent%E5%BC%80%E5%8F%91001_%E4%BB%8E%E9%9B%B6%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AAAI%20Agent/" class="md-tabs__link">
+        <a href="../../../ai/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-tabs__link">
           
   
   
@@ -1011,6 +1011,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#8-工程实践用-fernet-加密存储敏感数据" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 工程实践：用 Fernet 加密存储敏感数据
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. 工程实践：用 Fernet 加密存储敏感数据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-fernet-是什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Fernet 是什么
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-密钥生成存放与启动校验" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 密钥：生成、存放与启动校验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-用法示例" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 用法示例
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-注意事项" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 注意事项
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1418,7 +1479,7 @@
   
   
   
-    <a href="../../../ai/Agent%E5%BC%80%E5%8F%91/Agent%E5%BC%80%E5%8F%91001_%E4%BB%8E%E9%9B%B6%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AAAI%20Agent/" class="md-nav__link">
+    <a href="../../../ai/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-nav__link">
       
   
   
@@ -1900,6 +1961,67 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-工程实践用-fernet-加密存储敏感数据" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 工程实践：用 Fernet 加密存储敏感数据
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. 工程实践：用 Fernet 加密存储敏感数据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-fernet-是什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Fernet 是什么
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-密钥生成存放与启动校验" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 密钥：生成、存放与启动校验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-用法示例" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 用法示例
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-注意事项" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 注意事项
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2480,6 +2602,130 @@
 </tbody>
 </table>
 <p><strong>一句话总结</strong>：除非有国密合规要求（用 SM4）或无 AES 硬件加速的场景（考虑 ChaCha20），否则 <strong>AES-256-GCM</strong> 就是你的答案。</p>
+<h2 id="8-工程实践用-fernet-加密存储敏感数据">8. 工程实践：用 Fernet 加密存储敏感数据</h2>
+<p>前面讨论的都是"怎么选算法、怎么用好 API"。但在真实的后端项目里，更常见的需求是一个很具体的小问题：<strong>第三方 API 密钥、访问令牌这类敏感凭证不应明文入库，需要一个可逆的对称加密方案</strong>——存的时候加密、用的时候能解回原文。Python 的 <code>cryptography</code> 库为此提供了 <code>Fernet</code>，它把 AES 封装成了开箱即用的工具。</p>
+<h3 id="81-fernet-是什么">8.1 Fernet 是什么</h3>
+<p><code>Fernet</code> 是 <code>cryptography</code> 库提供的高层封装，专门用于"加密一段数据、以后能原样解回"的对称加密场景。它底层组合了两样东西：</p>
+<table>
+<thead>
+<tr>
+<th>组成</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AES-128-CBC</strong></td>
+<td>负责加密，保证机密性</td>
+</tr>
+<tr>
+<td><strong>HMAC-SHA256</strong></td>
+<td>负责认证，保证完整性与真实性</td>
+</tr>
+</tbody>
+</table>
+<p>它的关键特性：</p>
+<ul>
+<li><strong>密文自带完整性校验</strong>：采用"先加密再认证"（Encrypt-then-MAC）的组合。解密时先用 HMAC 校验，密文一旦被篡改（哪怕改动一个字节），解密直接抛异常，而不会返回一段错误明文。</li>
+<li><strong>自动处理 IV 与填充</strong>：每次加密内部随机生成 IV，并完成 CBC 所需的填充，调用方不用关心这些细节。</li>
+<li><strong>密文自带时间戳</strong>：可选地支持"令牌有效期"校验（<code>decrypt(token, ttl=...)</code>），超时的密文会被拒绝。</li>
+</ul>
+<p>对照本文第 4.1 节的工作模式表：Fernet 走的是 <strong>CBC + HMAC</strong> 这一行。它把"选模式、生成 IV、做填充、加消息认证码、按正确顺序先验证再解密"这些容易出错的步骤全部封装好，省去了自己拼装的风险。可以把它理解为 AES-CBC 的"工程成品"。</p>
+<blockquote>
+<p>它用的是 AES-128 而非本文推荐的 AES-256-GCM。对于加密数据库里少量短凭证的场景，AES-128 的强度完全够用；真正的风险点不在密钥长度，而在密钥管理（见 8.4）。如果追求 AEAD 一体化且可自定义密钥长度，<code>cryptography</code> 库里还有 <code>AESGCM</code> 可选。</p>
+</blockquote>
+<h3 id="82-密钥生成存放与启动校验">8.2 密钥：生成、存放与启动校验</h3>
+<p>Fernet 的密钥是一段 <strong>44 字符的 urlsafe base64 字符串</strong>（解码后为 32 字节，其中 16 字节给 AES、16 字节给 HMAC）。生成方式：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">cryptography.fernet</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fernet</span>
+
+<span class="c1"># 生成一个新密钥，打印出来保存到密钥管理服务或环境变量</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Fernet</span><span class="o">.</span><span class="n">generate_key</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+<span class="c1"># 形如: 7B1p…（44 个 urlsafe base64 字符）</span>
+</code></pre></div>
+<p>密钥的存放原则与本文第 4.2 节一致：</p>
+<ul>
+<li><strong>不入库、不写进代码</strong>：放环境变量或 KMS / Vault 等密钥管理服务。密文和密钥绝不能存在同一个地方——否则等于没加密。</li>
+<li><strong>启动时顺带校验</strong>：应用启动加载配置时，直接拿它构造一次 <code>Fernet(key)</code>。这个构造过程会校验密钥格式，密钥缺失或格式非法会立刻失败（fail fast），避免等到真正加解密时才在运行途中报错。</li>
+</ul>
+<p>用配置类（以 <code>pydantic-settings</code> 为例）把校验前移到启动阶段：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">SecretStr</span><span class="p">,</span> <span class="n">field_validator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic_settings</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSettings</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Settings</span><span class="p">(</span><span class="n">BaseSettings</span><span class="p">):</span>
+    <span class="c1"># 用 SecretStr 包装，打印配置或写日志时值会显示为 **********</span>
+    <span class="n">credential_encryption_key</span><span class="p">:</span> <span class="n">SecretStr</span>
+
+    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">&quot;credential_encryption_key&quot;</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_fernet_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">SecretStr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SecretStr</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">cryptography.fernet</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fernet</span>
+
+        <span class="n">Fernet</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">get_secret_value</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>  <span class="c1"># 密钥非法会在此抛错</span>
+        <span class="k">return</span> <span class="n">v</span>
+</code></pre></div>
+<h3 id="83-用法示例">8.3 用法示例</h3>
+<p>把加解密收敛到一个小类里，上层业务只调 <code>encrypt</code> / <code>decrypt</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">cryptography.fernet</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fernet</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CredentialCipher</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;把明文凭证加密成可入库的字符串，读出时再解回明文。&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_fernet</span> <span class="o">=</span> <span class="n">Fernet</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">encrypt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">plaintext</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="c1"># 加密后得到 bytes，解码成 str 方便直接存文本字段</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fernet</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">plaintext</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">decrypt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ciphertext</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fernet</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+</code></pre></div>
+<p>在业务层的典型用法：写库前加密，读出后解密。</p>
+<div class="highlight"><pre><span></span><code><span class="n">cipher</span> <span class="o">=</span> <span class="n">CredentialCipher</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">credential_encryption_key</span><span class="o">.</span><span class="n">get_secret_value</span><span class="p">())</span>
+
+<span class="c1"># 存：明文凭证加密后写入数据库的文本字段</span>
+<span class="n">provider</span><span class="o">.</span><span class="n">api_key_encrypted</span> <span class="o">=</span> <span class="n">cipher</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="s2">&quot;sk-my-service-secret-value&quot;</span><span class="p">)</span>
+
+<span class="c1"># 取：从库里读出密文再还原</span>
+<span class="n">plaintext</span> <span class="o">=</span> <span class="n">cipher</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">provider</span><span class="o">.</span><span class="n">api_key_encrypted</span><span class="p">)</span>
+</code></pre></div>
+<p>一个容易让人意外、但其实是<strong>正确表现</strong>的现象：</p>
+<div class="highlight"><pre><span></span><code><span class="n">token1</span> <span class="o">=</span> <span class="n">cipher</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="s2">&quot;same-plaintext&quot;</span><span class="p">)</span>
+<span class="n">token2</span> <span class="o">=</span> <span class="n">cipher</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="s2">&quot;same-plaintext&quot;</span><span class="p">)</span>
+
+<span class="n">token1</span> <span class="o">!=</span> <span class="n">token2</span>                       <span class="c1"># True：两次密文不同</span>
+<span class="n">cipher</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">token1</span><span class="p">)</span> <span class="o">==</span> <span class="n">cipher</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">token2</span><span class="p">)</span>  <span class="c1"># True：都能解回原文</span>
+</code></pre></div>
+<p>同一段明文每次加密得到的密文都不一样，因为每次都用了新的随机 IV。这正是安全加密应有的样子——它避免了相同明文产生相同密文、从而泄露"两条记录的凭证相同"这类信息（对照第 4.1 节为什么禁用 ECB）。</p>
+<h3 id="84-注意事项">8.4 注意事项</h3>
+<table>
+<thead>
+<tr>
+<th>事项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>对称加密，密钥即一切</strong></td>
+<td>加解密用同一把密钥。密钥一旦泄露，所有密文都能被解开。保护密钥的优先级高于一切。</td>
+</tr>
+<tr>
+<td><strong>密钥轮换要重新加密</strong></td>
+<td>更换密钥后，旧密文用新密钥解不开。轮换时需要用旧密钥把存量密文全部解出、再用新密钥加密回去。可借助 <code>MultiFernet</code> 支持多密钥平滑过渡。</td>
+</tr>
+<tr>
+<td><strong>篡改会报错而非静默</strong></td>
+<td>密文被改动后 <code>decrypt</code> 抛 <code>InvalidToken</code> 异常，调用方要捕获处理，不要吞掉。</td>
+</tr>
+<tr>
+<td><strong>不要存错地方</strong></td>
+<td>密钥和密文分开存放；密文可以入库，密钥只能在环境变量或密钥服务里。</td>
+</tr>
+</tbody>
+</table>
 
 
 

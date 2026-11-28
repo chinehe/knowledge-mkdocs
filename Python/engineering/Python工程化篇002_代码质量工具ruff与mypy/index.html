@@ -327,7 +327,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../ai/Agent%E5%BC%80%E5%8F%91/Agent%E5%BC%80%E5%8F%91001_%E4%BB%8E%E9%9B%B6%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AAAI%20Agent/" class="md-tabs__link">
+        <a href="../../../ai/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-tabs__link">
           
   
   
@@ -801,6 +801,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../Python%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87007_Python%E9%A1%B9%E7%9B%AE%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python项目目录结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../Python%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87001_%E4%BB%8E%E9%9B%B6%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BC%81%E4%B8%9A%E7%BA%A7Web%E5%90%8E%E7%AB%AF%E8%B7%AF%E7%BA%BF%E5%9B%BE/" class="md-nav__link">
         
   
@@ -1185,6 +1213,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#84-变量类型由第一个赋值分支推断" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. 变量类型由第一个赋值分支推断
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1542,7 +1581,7 @@
   
   
   
-    <a href="../../../ai/Agent%E5%BC%80%E5%8F%91/Agent%E5%BC%80%E5%8F%91001_%E4%BB%8E%E9%9B%B6%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AAAI%20Agent/" class="md-nav__link">
+    <a href="../../../ai/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-nav__link">
       
   
   
@@ -2093,6 +2132,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#84-变量类型由第一个赋值分支推断" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. 变量类型由第一个赋值分支推断
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2250,7 +2300,7 @@
     
     
       <li class="md-path__item">
-        <a href="../Python%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87001_%E4%BB%8E%E9%9B%B6%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BC%81%E4%B8%9A%E7%BA%A7Web%E5%90%8E%E7%AB%AF%E8%B7%AF%E7%BA%BF%E5%9B%BE/" class="md-path__link">
+        <a href="../Python%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87007_Python%E9%A1%B9%E7%9B%AE%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84/" class="md-path__link">
           
   <span class="md-ellipsis">
     工程化
@@ -3003,6 +3053,34 @@ uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span
 </tr>
 </tbody>
 </table>
+<h3 id="84-变量类型由第一个赋值分支推断">8.4. 变量类型由第一个赋值分支推断</h3>
+<p>在 <code>if</code>/<code>else</code> 两个分支里给同一个变量赋值，一个分支赋非空的值、另一个分支把 <code>X | None</code>（Optional）赋给它，mypy 会在<strong>后一个赋值那一行</strong>报错，而不是在后面的判空处：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">pick</span><span class="p">(</span><span class="n">repo</span><span class="p">:</span> <span class="n">Repo</span><span class="p">,</span> <span class="n">item_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">create_new</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Item</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">create_new</span><span class="p">:</span>
+        <span class="n">item</span> <span class="o">=</span> <span class="n">Item</span><span class="p">()</span>                 <span class="c1"># 第一个分支：类型是 Item</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">item</span> <span class="o">=</span> <span class="n">repo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">item_id</span><span class="p">)</span>      <span class="c1"># repo.get(...) -&gt; Item | None</span>
+        <span class="k">if</span> <span class="n">item</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">NotFoundError</span><span class="p">(</span><span class="s2">&quot;记录不存在&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">item</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>error: Incompatible types in assignment (expression has type &quot;Item | None&quot;, variable has type &quot;Item&quot;)  [assignment]
+</code></pre></div>
+<p>原因：mypy 用<strong>第一个赋值分支</strong>确定变量的声明类型。这里 <code>if</code> 分支先把 <code>Item()</code> 赋给 <code>item</code>，于是 <code>item</code> 的类型被定成 <code>Item</code>；轮到 <code>else</code> 分支时，<code>repo.get(...)</code> 返回的是 <code>Item | None</code>，把一个可能为 <code>None</code> 的值赋给类型为 <code>Item</code> 的变量就不兼容了。报错落在 <code>else</code> 的赋值行，后面的 <code>if item is None</code> 判空来不及纠正这一步。</p>
+<p>解决：<code>else</code> 分支先用一个临时变量接住 <code>X | None</code>，判空（为 <code>None</code> 时抛错或返回）之后，再把已经收窄为 <code>X</code> 的值赋给目标变量。这样每个分支赋给目标变量的都是确定非空的 <code>X</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">pick</span><span class="p">(</span><span class="n">repo</span><span class="p">:</span> <span class="n">Repo</span><span class="p">,</span> <span class="n">item_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">create_new</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Item</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">create_new</span><span class="p">:</span>
+        <span class="n">item</span> <span class="o">=</span> <span class="n">Item</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">repo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">item_id</span><span class="p">)</span>     <span class="c1"># 临时变量，类型 Item | None</span>
+        <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">NotFoundError</span><span class="p">(</span><span class="s2">&quot;记录不存在&quot;</span><span class="p">)</span>
+        <span class="n">item</span> <span class="o">=</span> <span class="n">found</span>                  <span class="c1"># 此处 found 已收窄为 Item</span>
+    <span class="k">return</span> <span class="n">item</span>
+</code></pre></div>
+<blockquote>
+<p>关键在于：决定目标变量类型的是第一个赋给它的表达式。只要保证每个分支赋过去的都是非空类型，顺序和分支多少都不影响。临时变量的判空收窄是 mypy 能理解的，<code>item</code> 自始至终都是 <code>Item</code>。</p>
+</blockquote>
 <h2 id="9-typeshed-版本差异lifespan-的返回类型">9. typeshed 版本差异：lifespan 的返回类型</h2>
 <h3 id="91-现象">9.1. 现象</h3>
 <p>FastAPI 的 <code>lifespan</code> 常见写法是：</p>

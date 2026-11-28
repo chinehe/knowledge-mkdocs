@@ -327,7 +327,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../ai/Agent%E5%BC%80%E5%8F%91/Agent%E5%BC%80%E5%8F%91001_%E4%BB%8E%E9%9B%B6%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AAAI%20Agent/" class="md-tabs__link">
+        <a href="../../../ai/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-tabs__link">
           
   
   
@@ -765,7 +765,7 @@
   
   
   
-    <a href="../../engineering/Python%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87001_%E4%BB%8E%E9%9B%B6%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BC%81%E4%B8%9A%E7%BA%A7Web%E5%90%8E%E7%AB%AF%E8%B7%AF%E7%BA%BF%E5%9B%BE/" class="md-nav__link">
+    <a href="../../engineering/Python%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87007_Python%E9%A1%B9%E7%9B%AE%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84/" class="md-nav__link">
       
   
   
@@ -1169,6 +1169,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="8. default 与 server_default">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-server_default-接收的是原生-sql-文本" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. server_default 接收的是原生 SQL 文本
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1260,6 +1277,28 @@
     <span class="md-ellipsis">
       
         10.4. join：多表查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#105-计数查询与布尔条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5. 计数查询与布尔条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#106-core-批量删除与级联" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6. Core 批量删除与级联
       
     </span>
   </a>
@@ -1452,7 +1491,7 @@
   
   
   
-    <a href="../../../ai/Agent%E5%BC%80%E5%8F%91/Agent%E5%BC%80%E5%8F%91001_%E4%BB%8E%E9%9B%B6%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AAAI%20Agent/" class="md-nav__link">
+    <a href="../../../ai/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-nav__link">
       
   
   
@@ -1911,6 +1950,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="8. default 与 server_default">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-server_default-接收的是原生-sql-文本" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. server_default 接收的是原生 SQL 文本
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2002,6 +2058,28 @@
     <span class="md-ellipsis">
       
         10.4. join：多表查询
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#105-计数查询与布尔条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5. 计数查询与布尔条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#106-core-批量删除与级联" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6. Core 批量删除与级联
       
     </span>
   </a>
@@ -2583,6 +2661,12 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;sqla
 </tbody>
 </table>
 <p>注意 <code>onupdate</code> 是 SQLAlchemy 层面的行为，不会写进表结构。直接用 SQL 执行 UPDATE 时 <code>updated_at</code> 不会变；需要数据库层面保证就得用触发器。</p>
+<p>还要分清 <code>onupdate</code> 的触发边界：它只在<strong>这一行自身被 UPDATE</strong> 时才生效——SQLAlchemy 是在针对该行生成的 UPDATE 语句的 SET 子句里补上 <code>updated_at=now()</code>。只往子表插入一行，并不会对父行执行 UPDATE，父行的 <code>updated_at</code> 保持不动。</p>
+<ul>
+<li>现象：子表（如 <code>child</code>）新增了数据，父表（如 <code>parent</code>）对应那一行的 <code>updated_at</code> 却没变，按 <code>updated_at</code> 倒序排列时父行没有"浮"到最前。</li>
+<li>原因：插入子行只对子表执行 INSERT，父行没有被 UPDATE，<code>onupdate</code> 自然不触发。</li>
+<li>解决：需要"父行随子行活动冒泡到最近活跃"时，在插入子行的同一段业务里显式更新父行。例如给已加载的父对象赋值 <code>parent.updated_at = now</code>，或执行一条 <code>update(Parent).where(Parent.id == parent_id).values(updated_at=now)</code>。</li>
+</ul>
 <h2 id="8-default-与-server_default">8. default 与 server_default</h2>
 <p>两者都是"插入时没给值就用默认值"，区别在于<strong>由谁来填</strong>：</p>
 <table>
@@ -2641,6 +2725,26 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;sqla
 <span class="nb">print</span><span class="p">(</span><span class="n">CreateTable</span><span class="p">(</span><span class="n">User</span><span class="o">.</span><span class="n">__table__</span><span class="p">)</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">dialect</span><span class="o">=</span><span class="n">postgresql</span><span class="o">.</span><span class="n">dialect</span><span class="p">()))</span>
 </code></pre></div>
 </blockquote>
+<h3 id="81-server_default-接收的是原生-sql-文本">8.1. server_default 接收的是原生 SQL 文本</h3>
+<p><code>server_default</code> 的值会原样写进表结构的 <code>DEFAULT</code> 子句，所以它接收的是<strong>数据库能直接执行的 SQL 文本</strong>，不是 Python 值。字符串、中文等字面量必须自己带上 SQL 的单引号。</p>
+<p>例如希望某列的默认值是字符串"新对话"：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">text</span>
+
+<span class="c1"># 正确：文本里显式带单引号，生成 DEFAULT &#39;新对话&#39;</span>
+<span class="n">title</span><span class="p">:</span> <span class="n">Mapped</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">mapped_column</span><span class="p">(</span><span class="n">String</span><span class="p">(</span><span class="mi">255</span><span class="p">),</span> <span class="n">server_default</span><span class="o">=</span><span class="n">text</span><span class="p">(</span><span class="s2">&quot;&#39;新对话&#39;&quot;</span><span class="p">))</span>
+
+<span class="c1"># 错误：生成 DEFAULT 新对话（没有引号），是非法 SQL</span>
+<span class="n">title</span><span class="p">:</span> <span class="n">Mapped</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">mapped_column</span><span class="p">(</span><span class="n">String</span><span class="p">(</span><span class="mi">255</span><span class="p">),</span> <span class="n">server_default</span><span class="o">=</span><span class="s2">&quot;新对话&quot;</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li>现象：建表或迁移时报语法错误，DDL 里出现 <code>DEFAULT 新对话</code> 这种没加引号的默认值。</li>
+<li>原因：<code>server_default</code> 把字符串当作原生 SQL 片段拼进 DDL，<code>新对话</code> 被当成标识符而不是字符串字面量。</li>
+<li>解决：用 <code>text("'新对话'")</code>，或在字符串里显式加上引号，让生成的 SQL 是 <code>DEFAULT '新对话'</code>。</li>
+</ul>
+<p>如果某列只会通过 ORM 创建行（不会有人绕过 ORM 直接写 SQL 插入），给 Python 侧的 <code>default=</code> 就够了，不必再配 <code>server_default</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">title</span><span class="p">:</span> <span class="n">Mapped</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">mapped_column</span><span class="p">(</span><span class="n">String</span><span class="p">(</span><span class="mi">255</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;新对话&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p>这时默认值由 SQLAlchemy 在 INSERT 时填入，字符串按参数传给驱动，不存在自己加引号的问题。</p>
 <h2 id="9-主键与外键">9. 主键与外键</h2>
 <h3 id="91-uuid-主键">9.1. UUID 主键</h3>
 <div class="highlight"><pre><span></span><code><span class="nb">id</span><span class="p">:</span> <span class="n">Mapped</span><span class="p">[</span><span class="n">uuid</span><span class="o">.</span><span class="n">UUID</span><span class="p">]</span> <span class="o">=</span> <span class="n">mapped_column</span><span class="p">(</span><span class="n">primary_key</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">)</span>
@@ -2799,6 +2903,31 @@ uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;sqla
 <span class="k">FROM</span><span class="w"> </span><span class="n">refresh_tokens</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">users</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">refresh_tokens</span><span class="p">.</span><span class="n">user_id</span>
 <span class="k">WHERE</span><span class="w"> </span><span class="n">users</span><span class="p">.</span><span class="n">is_active</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">true</span>
 </code></pre></div>
+<h3 id="105-计数查询与布尔条件">10.5. 计数查询与布尔条件</h3>
+<p>统计行数用 <code>func.count()</code>，并用 <code>select_from()</code> 指定来源表；计数一定返回一行一列，取值用 <code>scalar_one()</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">count_for_user</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_id</span><span class="p">:</span> <span class="n">uuid</span><span class="o">.</span><span class="n">UUID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+        <span class="n">select</span><span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="n">count</span><span class="p">())</span><span class="o">.</span><span class="n">select_from</span><span class="p">(</span><span class="n">MyItem</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">MyItem</span><span class="o">.</span><span class="n">user_id</span> <span class="o">==</span> <span class="n">user_id</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">scalar_one</span><span class="p">()</span>
+</code></pre></div>
+<p>生成的 SQL：</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">count_1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">my_item</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">my_item</span><span class="p">.</span><span class="n">user_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">%</span><span class="p">(</span><span class="n">user_id_1</span><span class="p">)</span><span class="n">s</span><span class="p">::</span><span class="n">UUID</span>
+</code></pre></div>
+<p>布尔列作查询条件时写 <code>.is_(True)</code> / <code>.is_(False)</code>，生成 <code>IS true</code> / <code>IS false</code>。不要写 <code>== True</code>：虽然能跑，但 ruff 会按 <code>E712</code>（禁止与 <code>True</code> / <code>False</code> 作相等比较）报警告，和 §10.3 里 <code>== None</code> 属于同一类规则。</p>
+<h3 id="106-core-批量删除与级联">10.6. Core 批量删除与级联</h3>
+<p>用 <code>delete()</code> 构造的批量删除是 Core 层语句，直接对表执行 <code>DELETE</code>，<strong>不会触发 ORM relationship 上配置的级联</strong>。要连带删掉子表数据，依赖的是<strong>数据库外键的 <code>ON DELETE CASCADE</code></strong>（见 §9.2）。</p>
+<div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">delete_many</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent_ids</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">uuid</span><span class="o">.</span><span class="n">UUID</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># child 表对 parent 的外键是 ON DELETE CASCADE，数据库会连带删掉子表数据</span>
+    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">delete</span><span class="p">(</span><span class="n">Parent</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">Parent</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">in_</span><span class="p">(</span><span class="n">parent_ids</span><span class="p">)))</span>
+</code></pre></div>
+<p>生成的 SQL：</p>
+<div class="highlight"><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">parent</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(...)</span>
+</code></pre></div>
+<p>当模型之间<strong>没有定义 relationship</strong>（只用外键列关联）时，ORM 并不知道父子关系，这种连带删除只能靠数据库外键完成。所以子表外键一定要带 <code>ondelete="CASCADE"</code>，否则删除父行时要么因外键约束失败，要么留下指向已删父行的孤儿数据。</p>
+<blockquote>
+<p>ORM relationship 的级联（如 <code>cascade="all, delete-orphan"</code>）走的是另一条路径：删除时先把子对象加载进会话再逐个删，需要模型里声明了 relationship 才生效。Core 的 <code>delete()</code> 不加载对象，两者不要混淆。</p>
+</blockquote>
 <h2 id="11-flush-与-commit分层职责">11. flush 与 commit：分层职责</h2>
 <h3 id="111-flush-与-commit-的区别">11.1. flush 与 commit 的区别</h3>
 <table>

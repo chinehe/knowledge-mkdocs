@@ -1,0 +1,2102 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://chinehe.github.io/knowledge-mkdocs/ai/Agent%E5%BC%80%E5%8F%91/Agent%E5%BC%80%E5%8F%91002_%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97/">
+      
+      
+        <link rel="prev" href="../Agent%E5%BC%80%E5%8F%91001_%E4%BB%8E%E9%9B%B6%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AAAI%20Agent/">
+      
+      
+        <link rel="next" href="../../Agent%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F/%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F%E6%80%BB%E8%A7%88/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>工具调用(Function Calling)完全指南 - ChineHe Knowledge</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-工具调用是什么" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="ChineHe Knowledge" class="md-header__button md-logo" aria-label="ChineHe Knowledge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ChineHe Knowledge
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              工具调用(Function Calling)完全指南
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Computer%26Network/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95%E6%A6%82%E8%BF%B0/" class="md-tabs__link">
+          
+  
+  
+  计算机与网络
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Golang/golang/Golang%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E7%AF%87001_Golang%E7%AE%80%E4%BB%8B/" class="md-tabs__link">
+          
+  
+  
+  Golang
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Python/python/%E5%9F%BA%E7%A1%80%E7%AF%87001_%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Python%E8%AF%AD%E8%A8%80%E6%A6%82%E5%BF%B5%E3%80%81%E5%8E%86%E5%8F%B2%E3%80%81%E7%89%B9%E6%80%A7/" class="md-tabs__link">
+          
+  
+  
+  Python
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-tabs__link">
+          
+  
+  
+  AI
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E5%89%8D%E7%AB%AF/engineering/%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87001_%E4%BB%8E%E9%9B%B6%E5%88%9D%E5%A7%8B%E5%8C%96Vue3%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%89%8D%E7%AB%AF/" class="md-tabs__link">
+          
+  
+  
+  前端
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/redis/Redis%E5%85%A5%E9%97%A8%E7%AF%87001_Redis%E7%AE%80%E4%BB%8B%E4%B8%8E%E7%89%B9%E6%80%A7/" class="md-tabs__link">
+          
+  
+  
+  数据库与缓存
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../DevOps/Docker/Docker%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/" class="md-tabs__link">
+          
+  
+  
+  DevOps
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  About
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="ChineHe Knowledge" class="md-nav__button md-logo" aria-label="ChineHe Knowledge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ChineHe Knowledge
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../Computer%26Network/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95%E6%A6%82%E8%BF%B0/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机与网络
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../Golang/golang/Golang%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E7%AF%87001_Golang%E7%AE%80%E4%BB%8B/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Golang
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../Python/python/%E5%9F%BA%E7%A1%80%E7%AF%87001_%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Python%E8%AF%AD%E8%A8%80%E6%A6%82%E5%BF%B5%E3%80%81%E5%8E%86%E5%8F%B2%E3%80%81%E7%89%B9%E6%80%A7/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核心概念梳理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Agent%E5%BC%80%E5%8F%91001_%E4%BB%8E%E9%9B%B6%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AAAI%20Agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    从零手写一个AI Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工具调用(Function Calling)完全指南
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工具调用(Function Calling)完全指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-工具调用是什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 工具调用是什么
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-一次完整回合的消息结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 一次完整回合的消息结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-工具定义schema-就是写给模型的-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 工具定义：Schema 就是写给模型的 prompt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-结构化输出与工具调用的区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 结构化输出与工具调用的区别
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-三大厂商的协议格式对照" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 三大厂商的协议格式对照
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-调用变体并行调用与-tool_choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 调用变体：并行调用与 tool_choice
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 调用变体：并行调用与 tool_choice">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-并行工具调用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 并行工具调用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-tool_choice控制要不要调调哪个" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 tool_choice：控制要不要调、调哪个
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-流式工具调用碎片累积状态机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 流式工具调用：碎片累积状态机
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-结果回灌的三段式与常见坑" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 结果回灌的三段式与常见坑
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-工程落地定义与执行分层" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 工程落地：定义与执行分层
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Agent%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F/%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F%E6%80%BB%E8%A7%88/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent架构模式
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E3%80%90%E5%B0%9A%E7%A1%85%E8%B0%B7MCP%E5%AE%9E%E6%88%98%E6%8C%87%E5%8D%97%E3%80%912%E5%B0%8F%E6%97%B6%E5%AD%A6%E9%80%8FMCP%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    尚硅谷MCP实战指南学习笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%9B%B6%E5%9F%BA%E7%A1%80%E5%85%A8%E5%A5%97%E6%95%99%E7%A8%8B%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/%E5%9F%BA%E7%A1%80%E7%AF%87001_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%BC%94%E5%8F%98%E5%8F%8A%E6%A6%82%E5%BF%B5/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI大模型零基础全套教程
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../MCP/MCP001_%E5%88%9D%E5%A7%8BMCP%EF%BC%88Model%20Context%20Protocol%EF%BC%89/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../%E5%89%8D%E7%AB%AF/engineering/%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87001_%E4%BB%8E%E9%9B%B6%E5%88%9D%E5%A7%8B%E5%8C%96Vue3%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%89%8D%E7%AB%AF/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    前端
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/redis/Redis%E5%85%A5%E9%97%A8%E7%AF%87001_Redis%E7%AE%80%E4%BB%8B%E4%B8%8E%E7%89%B9%E6%80%A7/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库与缓存
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../DevOps/Docker/Docker%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-工具调用是什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 工具调用是什么
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-一次完整回合的消息结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 一次完整回合的消息结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-工具定义schema-就是写给模型的-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 工具定义：Schema 就是写给模型的 prompt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-结构化输出与工具调用的区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 结构化输出与工具调用的区别
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-三大厂商的协议格式对照" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 三大厂商的协议格式对照
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-调用变体并行调用与-tool_choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 调用变体：并行调用与 tool_choice
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 调用变体：并行调用与 tool_choice">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-并行工具调用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 并行工具调用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-tool_choice控制要不要调调哪个" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 tool_choice：控制要不要调、调哪个
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-流式工具调用碎片累积状态机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 流式工具调用：碎片累积状态机
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-结果回灌的三段式与常见坑" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 结果回灌的三段式与常见坑
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-工程落地定义与执行分层" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 工程落地：定义与执行分层
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    AI
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    AI基础
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>工具调用(Function Calling)完全指南</h1>
+
+<h2 id="1-工具调用是什么">1. 工具调用是什么</h2>
+<p>大语言模型（LLM）本质上只会做一件事：根据输入的文本，预测接着该输出什么文本。它没有权限也没有能力去查数据库、读文件、调 API、算一道精确的加法。<strong>工具调用（Function Calling，也叫 Tool Use）就是给这个"只会说话的大脑"接上手脚的机制。</strong></p>
+<p>但要先破除一个最常见的误解：</p>
+<blockquote>
+<p><strong>模型永远不会自己执行任何代码或函数。</strong> 它做的只是输出一段结构化数据——"我想调用名为 <code>get_weather</code> 的工具，参数是 <code>{"city": "北京"}</code>"。真正去执行这个函数的，是你的程序。执行完，再把结果交回给模型。</p>
+</blockquote>
+<p>所以"工具调用"是模型和你的程序之间的一次<strong>协作</strong>，不是模型单方面的动作。理解这一点，是理解后面所有细节、以及工具调用安全模型的基础：既然执行权始终在你手里，权限、校验、沙箱就都是你能把控的。</p>
+<p>一次完整的工具调用是一个<strong>回合循环</strong>：</p>
+<pre class="mermaid"><code>graph TD
+    A[用户提问] --&gt; B[把问题 + 工具清单发给模型]
+    B --&gt; C{模型怎么回复?}
+    C --&gt;|请求调用工具 X| D[你的程序执行工具 X]
+    D --&gt; E[把执行结果回灌给模型]
+    E --&gt; B
+    C --&gt;|不需要工具，直接回答| F[返回最终答案]</code></pre>
+<p>关键点：
+- 调不调工具、调哪个、填什么参数，都是<strong>模型自己判断</strong>的，不是你用 <code>if-else</code> 写死的。
+- 这是一个<strong>循环</strong>——模型可能基于上一次工具的结果，再请求调用下一个工具，直到它认为可以给出最终答案为止。</p>
+<h2 id="2-一次完整回合的消息结构">2. 一次完整回合的消息结构</h2>
+<p>和普通对话一样，工具调用也是围绕一个<strong>消息列表</strong>（<code>messages</code>）展开的。一个带工具的完整回合，消息列表会依次出现这几种角色：</p>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>role</th>
+<th>内容</th>
+<th>由谁产生</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>user</code></td>
+<td>用户的问题</td>
+<td>用户</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>assistant</code></td>
+<td>空正文 + 一个"工具调用请求"（<code>tool_calls</code>）</td>
+<td>模型</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>tool</code></td>
+<td>某次工具调用的执行结果，带 <code>tool_call_id</code></td>
+<td>你的程序</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>assistant</code></td>
+<td>基于工具结果的自然语言答复</td>
+<td>模型</td>
+</tr>
+</tbody>
+</table>
+<p>模型发出工具调用请求后会<strong>停止生成</strong>，等你把执行结果递回去，它才继续。这个"请求 → 执行 → 回灌"可能重复多次（多轮工具调用），直到模型不再需要工具、给出自然语言答复。</p>
+<h2 id="3-工具定义schema-就是写给模型的-prompt">3. 工具定义：Schema 就是写给模型的 prompt</h2>
+<p>模型凭什么知道有哪些工具、每个工具要什么参数？全靠你在请求里塞进去的<strong>工具定义</strong>。一个工具定义包含三部分：名字、描述、参数的 JSON Schema。</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_weather&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;查询某个城市的实时天气&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;city&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;城市名，使用中文，如 北京&quot;</span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;unit&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;enum&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;celsius&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;fahrenheit&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;温度单位&quot;</span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这里最该记住的一句话：</p>
+<blockquote>
+<p><strong>工具的 <code>description</code> 和参数 Schema 不是文档注释，它们是 prompt 的一部分，直接参与模型的决策。</strong></p>
+</blockquote>
+<p>几个直接影响模型行为的点：</p>
+<ul>
+<li><strong><code>description</code> 的措辞决定选不选、怎么填</strong>。描述含糊（比如只写 <code>"weather"</code>），模型可能选错工具，或把 <code>city</code> 填成英文 <code>"Beijing"</code>；描述写清"使用中文，如 北京"，它就会填 <code>"北京"</code>。</li>
+<li><strong><code>enum</code> 是强约束</strong>。给 <code>unit</code> 加了 <code>enum: ["celsius", "fahrenheit"]</code>，模型几乎不会冒出 <code>"F"</code>、<code>"华氏"</code> 这种自由值——比在描述里用文字叮嘱有效得多。</li>
+<li><strong><code>required</code> 标明必填项</strong>。没列进 <code>required</code> 的参数，模型可能省略。</li>
+<li><strong>每个参数都应该写 <code>description</code></strong>，告诉模型这个字段到底要什么。</li>
+</ul>
+<p>一个经验法则：<strong>能用 <code>enum</code> 约束的就别留自由文本，每个参数都认真写描述</strong>。工具的可靠性，一大半取决于 Schema 写得好不好。</p>
+<h2 id="4-结构化输出与工具调用的区别">4. 结构化输出与工具调用的区别</h2>
+<p>工具调用常被和"结构化输出（Structured Output）"混为一谈，甚至当成同义词。它们底层相关，但用途不同，值得分清：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>工具调用（Function Calling）</th>
+<th>结构化输出（Structured Output / JSON Mode）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>让模型<strong>决定去调用某个工具</strong>并填好参数</td>
+<td>让模型的<strong>最终回答</strong>符合某个 JSON 结构</td>
+</tr>
+<tr>
+<td>产出</td>
+<td>一个或多个 <code>tool_call</code>（工具名 + 参数）</td>
+<td>一段满足指定 Schema 的 JSON 文本</td>
+</tr>
+<tr>
+<td>典型场景</td>
+<td>Agent 要"做事"（查天气、读文件）</td>
+<td>你要一个能直接 <code>parse</code> 的结果（抽取字段、分类打标）</td>
+</tr>
+</tbody>
+</table>
+<p>两者底层都可以依赖<strong>约束解码（constrained decoding）</strong>：在严格（strict）模式下，厂商在解码阶段用 Schema 当语法约束，保证输出一定合法。</p>
+<p>一句话区分：<strong>要模型"去干活"，用工具调用；要模型"吐一个我能直接读的结构化结果"，用结构化输出。</strong></p>
+<h2 id="5-三大厂商的协议格式对照">5. 三大厂商的协议格式对照</h2>
+<p>工具调用是通用能力，但各家的"线格式（wire format）"并不统一。接多家模型时，这是必须心里有数的差异：</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>OpenAI Chat Completions</th>
+<th>Anthropic Messages</th>
+<th>Gemini</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传工具</td>
+<td><code>tools: [{type:"function", function:{name, description, parameters}}]</code></td>
+<td><code>tools: [{name, description, input_schema}]</code></td>
+<td><code>tools: [{functionDeclarations:[...]}]</code></td>
+</tr>
+<tr>
+<td>模型请求调用</td>
+<td><code>message.tool_calls: [{id, function:{name, arguments}}]</code></td>
+<td>content 里一个 <code>{type:"tool_use", id, name, input}</code> 块</td>
+<td>一个 <code>part</code> 里 <code>functionCall:{name, args}</code></td>
+</tr>
+<tr>
+<td>回灌结果</td>
+<td>一条 <code>role:"tool"</code> 消息，带 <code>tool_call_id</code></td>
+<td><code>user</code> 消息里一个 <code>{type:"tool_result", tool_use_id, content}</code> 块</td>
+<td>一个 <code>part</code> 里 <code>functionResponse:{name, response}</code></td>
+</tr>
+<tr>
+<td>参数格式</td>
+<td><code>arguments</code> 是 <strong>JSON 字符串</strong>（需再 parse）</td>
+<td><code>input</code> 是<strong>对象</strong></td>
+<td><code>args</code> 是<strong>对象</strong></td>
+</tr>
+<tr>
+<td>结束信号</td>
+<td><code>finish_reason: "tool_calls"</code></td>
+<td><code>stop_reason: "tool_use"</code></td>
+<td>候选内含 <code>functionCall</code></td>
+</tr>
+</tbody>
+</table>
+<p>最容易绊倒人的一条：<strong>OpenAI 的 <code>arguments</code> 是被转义的 JSON 字符串</strong>（例如 <code>"{\"city\": \"北京\"}"</code>），拿到后必须再 <code>json.loads</code> 一次；而 Anthropic / Gemini 直接给对象。这个差异在流式场景下还会放大（见第 7 节）。</p>
+<blockquote>
+<p><strong>为什么要做一个"协议适配层"？</strong> 如果有 N 个客户端协议、M 个模型协议，两两直连是 N×M 种转换；如果中间立一个自有的规范化格式（Canonical），各协议只和它互转一次，就降成 N+M。接入的协议越多，这个收益越大。这是多协议网关的核心设计思想。</p>
+</blockquote>
+<h2 id="6-调用变体并行调用与-tool_choice">6. 调用变体：并行调用与 tool_choice</h2>
+<h3 id="61-并行工具调用">6.1 并行工具调用</h3>
+<p>当一个问题需要<strong>多个互不依赖</strong>的工具时，模型会在<strong>一次响应里</strong>返回多个工具调用。比如"北京和上海现在分别几度？"，模型可能一次性发出两个 <code>get_weather</code> 调用：</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&quot;tool_calls&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;call_1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;index&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;function&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_weather&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;arguments&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{\&quot;city\&quot;: \&quot;北京\&quot;}&quot;</span><span class="p">}},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;call_2&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;index&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;function&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_weather&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;arguments&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{\&quot;city\&quot;: \&quot;上海\&quot;}&quot;</span><span class="p">}}</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>要点：
+- <code>index</code> 用来区分这是第几个调用（流式拼接时尤其重要，见第 7 节）。
+- 互不依赖的调用可以<strong>并发执行</strong>，省一个来回。
+- 回灌时要为每个调用发<strong>一条独立的 <code>tool</code> 消息</strong>，各自用对应的 <code>tool_call_id</code> 对齐。</p>
+<h3 id="62-tool_choice控制要不要调调哪个">6.2 tool_choice：控制要不要调、调哪个</h3>
+<p>默认情况下模型自己决定调不调工具。但你可以显式控制：</p>
+<table>
+<thead>
+<tr>
+<th>取值（以 OpenAI 为例）</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"auto"</code>（默认）</td>
+<td>模型自己决定调不调、调哪个</td>
+</tr>
+<tr>
+<td><code>"none"</code></td>
+<td>禁止调用工具，只许输出自然语言</td>
+</tr>
+<tr>
+<td><code>"required"</code></td>
+<td>必须调一个工具，但调哪个由模型选</td>
+</tr>
+<tr>
+<td><code>{"type":"function","function":{"name":"get_weather"}}</code></td>
+<td>强制调用指定的那个工具</td>
+</tr>
+</tbody>
+</table>
+<p>Anthropic 用 <code>tool_choice: {type: "auto" | "any" | "tool"}</code>（<code>any</code> 相当于 <code>required</code>），Gemini 用 <code>function_calling_config.mode = AUTO | ANY | NONE</code>，语义一一对应。</p>
+<p>典型用途：做"必须结构化抽取"的场景时，用 <code>required</code> 或指定工具，堵住模型"偷懒直接聊天"的路。</p>
+<h2 id="7-流式工具调用碎片累积状态机">7. 流式工具调用：碎片累积状态机</h2>
+<p>非流式下，<code>arguments</code> 虽然是字符串，但至少是<strong>完整</strong>的一段。<strong>流式（<code>stream: true</code>）下，这段字符串是被拆成很多小片逐块吐出来的</strong>，你得自己拼。</p>
+<p>以 OpenAI 为例，流式下工具调用的增量（delta）典型是这样到达的：</p>
+<div class="highlight"><pre><span></span><code>块1: tool_calls=[{index:0, id:&quot;call_1&quot;, function:{name:&quot;get_weather&quot;, arguments:&quot;&quot;}}]
+块2: tool_calls=[{index:0, function:{arguments:&quot;{\&quot;ci&quot;}}]
+块3: tool_calls=[{index:0, function:{arguments:&quot;ty\&quot;: \&quot;&quot;}}]
+块4: tool_calls=[{index:0, function:{arguments:&quot;北京\&quot;}&quot;}}]
+...
+末块: finish_reason=&quot;tool_calls&quot;
+</code></pre></div>
+<p>规律（这就是你要写的状态机的全部逻辑）：</p>
+<ol>
+<li><strong><code>id</code> 和 <code>name</code> 通常只在某个 <code>index</code> 的第一个片里出现一次</strong>，后续片只有 <code>arguments</code> 碎片，没有 <code>id</code>/<code>name</code>。</li>
+<li><strong><code>arguments</code> 要按 <code>index</code> 把碎片字符串拼接起来</strong>，拼完整了才是合法 JSON，再 <code>json.loads</code>。</li>
+<li><strong><code>index</code> 是归并的唯一依据</strong>——并行调用时，<code>index=0</code> 和 <code>index=1</code> 的碎片会交错到达，必须按 <code>index</code> 分别累积到不同的"桶"里。</li>
+<li>结束信号 <code>finish_reason: "tool_calls"</code> 出现在最后一块。</li>
+</ol>
+<p>所以状态机的职责就是：<strong>维护一个 <code>index → 正在累积的工具调用</code> 的字典，边收碎片边往对应桶里拼，收到结束信号时把每个桶的 <code>arguments</code> 定型。</strong> 一个通用的累积器长这样：</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ToolCallAccumulator</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_calls</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># index -&gt; {&quot;id&quot;, &quot;name&quot;, &quot;arguments&quot;}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">call_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">arguments</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">):</span>
+        <span class="n">slot</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calls</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;arguments&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">})</span>
+        <span class="k">if</span> <span class="n">call_id</span><span class="p">:</span>
+            <span class="n">slot</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">call_id</span>        <span class="c1"># id 只在首片出现，赋值一次</span>
+        <span class="k">if</span> <span class="n">name</span><span class="p">:</span>
+            <span class="n">slot</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span>         <span class="c1"># name 同理</span>
+        <span class="k">if</span> <span class="n">arguments</span><span class="p">:</span>
+            <span class="n">slot</span><span class="p">[</span><span class="s2">&quot;arguments&quot;</span><span class="p">]</span> <span class="o">+=</span> <span class="n">arguments</span>   <span class="c1"># 碎片按 index 不断拼接</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">result</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># 按 index 排序，保证并行调用顺序稳定</span>
+        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_calls</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_calls</span><span class="p">)]</span>
+</code></pre></div>
+<p>其它厂商的流式工具调用形态略有不同，但本质一样是"碎片累积"。例如 Anthropic 用 <code>content_block_start</code>（带 <code>id</code>/<code>name</code>）、<code>input_json_delta</code>（带 <code>partial_json</code> 碎片）、<code>content_block_stop</code> 三类事件来表达同一件事。</p>
+<p>一个容易忽略的点：流式下，<strong>推理内容（reasoning）、正文（content）、工具调用（tool_calls）三条线是混在一起、分阶段到达的</strong>。处理时要能让三条累积线和谐共存，而不是互相覆盖。</p>
+<h2 id="8-结果回灌的三段式与常见坑">8. 结果回灌的三段式与常见坑</h2>
+<p>模型发出工具调用后，你执行拿到结果，要把结果<strong>作为消息加回历史</strong>，再发一次请求，模型才能给出最终答复。回灌时消息列表必须按这个结构：</p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;user&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;北京现在天气怎么样？&quot;</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;assistant&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;tool_calls&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;call_1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;function&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;function&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_weather&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;arguments&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{\&quot;city\&quot;:\&quot;北京\&quot;}&quot;</span><span class="p">}}</span>
+<span class="w">  </span><span class="p">]},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tool&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;tool_call_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;call_1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;北京 12℃ 晴&quot;</span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>必须记住的几条：</p>
+<ol>
+<li><strong>带 <code>tool_calls</code> 的那条 assistant 消息，必须原样放回历史。</strong> 这是最常见的翻车点——很多人只放了 <code>user</code> 和 <code>tool</code> 结果，漏了中间这条 assistant 消息，接口会直接报错。因为 <code>tool</code> 消息必须"有主"，它靠 <code>tool_call_id</code> 挂在某个 assistant 的工具调用上。</li>
+<li><strong><code>tool_call_id</code> 必须和当初那次调用的 <code>id</code> 完全一致。</strong> 这是对齐"哪个结果对应哪次调用"的唯一钥匙。并行调用时，有几个 <code>tool_call</code> 就要有几条 <code>tool</code> 消息，各自对上各自的 <code>id</code>。</li>
+<li><strong><code>content</code> 是字符串。</strong> 结构化结果就先 <code>json.dumps</code> 成字符串再放进去，模型自己会读。</li>
+<li><strong>错误也是一种结果。</strong> 工具抛异常时，不要让整个流程崩——把错误信息（如 <code>"错误：城市不存在"</code>）作为 <code>tool</code> 消息的内容回灌，模型能读懂并自我纠正（换参数重试，或换个说法）。</li>
+</ol>
+<blockquote>
+<p><strong>对 Agent 来说，工具报错不是"程序崩溃的理由"，而是"喂给模型的一条观察信息"。</strong> 把错误转成结果回灌，模型往往能自己绕过障碍——这是玩具 Agent 和可用 Agent 的分水岭。</p>
+</blockquote>
+<p>另外，工具结果可能很大（一个网页正文、一份长文档），直接回灌会迅速吃爆上下文窗口。生产中要对结果做<strong>大小控制</strong>（截断或摘要）。</p>
+<h2 id="9-工程落地定义与执行分层">9. 工程落地：定义与执行分层</h2>
+<p>把工具调用做成可维护的能力时，一个清晰的分层很有用：一个"工具"其实是两样东西粘在一起——</p>
+<ul>
+<li><strong>定义</strong>（给模型看的）：<code>name</code> / <code>description</code> / 参数 Schema。这是协议无关的纯数据，用来序列化进请求。</li>
+<li><strong>执行器</strong>（给你代码跑的）：真正干活的那个函数。</li>
+</ul>
+<p>把这两副面孔分开，好处很明显：
+- 模型调用层只认"定义"，不关心背后怎么执行；
+- 工具的注册、执行、权限、沙箱集中在"执行器"这一侧管理；
+- 加一个新工具，就是注册一个"定义 + 执行器"的配对，模型调用层一行都不用改。</p>
+<p>再配合"工具注册表"（<code>name → 工具</code> 的映射）和"按签名自动生成 Schema"（从函数的类型注解推导参数 Schema），加工具的成本可以压到"写一个带类型注解的普通函数"这么低。这也是主流 Agent 框架（如工具装饰器 <code>@tool</code>）的通用做法。</p>
+<h2 id="10-小结">10. 小结</h2>
+<table>
+<thead>
+<tr>
+<th>主题</th>
+<th>一句话要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本质</td>
+<td>模型只输出调用意图，执行权永远在你的程序</td>
+</tr>
+<tr>
+<td>完整回合</td>
+<td>user → assistant(tool_calls) → tool(结果) → assistant(答复)，且是循环</td>
+</tr>
+<tr>
+<td>工具定义</td>
+<td><code>description</code> 和 <code>enum</code> 就是 prompt，直接左右模型行为</td>
+</tr>
+<tr>
+<td>结构化输出</td>
+<td>和工具调用不同：前者约束"最终回答"，后者是"去调工具"</td>
+</tr>
+<tr>
+<td>协议差异</td>
+<td>OpenAI 的 <code>arguments</code> 是字符串；Anthropic/Gemini 是对象</td>
+</tr>
+<tr>
+<td>调用变体</td>
+<td>并行调用靠 <code>index</code> 区分；<code>tool_choice</code> 控制调不调、调哪个</td>
+</tr>
+<tr>
+<td>流式</td>
+<td>碎片按 <code>index</code> 累积，<code>id</code>/<code>name</code> 只在首片，<code>arguments</code> 要拼接</td>
+</tr>
+<tr>
+<td>回灌</td>
+<td>带 <code>tool_calls</code> 的 assistant 消息必须原样放回；错误也作为结果回灌</td>
+</tr>
+<tr>
+<td>工程</td>
+<td>把"定义"与"执行器"分层，加工具的成本降到最低</td>
+</tr>
+</tbody>
+</table>
+<p>工具调用是 Agent 的最底层地基。把这一层的协议细节吃透，再往上叠循环、记忆、规划、多 Agent，都只是在这个骨架上做加法。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.path", "navigation.prune", "toc.follow", "navigation.top", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
