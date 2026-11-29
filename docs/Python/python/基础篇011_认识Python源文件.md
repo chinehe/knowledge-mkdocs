@@ -1,5 +1,5 @@
-> 本篇讲一个 Python 源文件（模块）应该长什么样：标准组成部分、各部分的写法与规范。
-> 导入机制、包的组织、常用标准库会在后续补充。
+> 本篇是一篇入门导览：带你认识一个 Python 源文件（模块）长什么样——它由哪些部分组成、每部分摆在什么位置、各自是干什么的。学完对着任意一段 Python 文件，你都能说出“这是 docstring、这是导入区、这是入口判断”。
+> 两个相关主题单独成篇：模块之间怎么导入、怎么组织成包，见《模块与包》篇；标准库有哪些现成轮子，见《常用标准库》篇。
 
 ## 1. 源文件的标准组成部分
 
@@ -190,6 +190,8 @@ from myapp.services import UserService
 2. 组内按字母顺序排列
 3. 标准库优先，第三方库次之，本地模块最后
 
+> 这里讲的是“导入语句在文件里怎么摆放、怎么分组”。而 `import` 本身是怎么工作的——三种导入写法、模块搜索路径、相对/绝对导入、包的组织——见《模块与包》篇。
+
 **导入最佳实践：**
 
 ```python
@@ -367,40 +369,18 @@ def function_name(param1: type, param2: type = default) -> return_type:
 
 ### 2.8. 主程序入口
 
+很多可执行的 Python 文件末尾都有这么一段：
+
 ```python
 if __name__ == "__main__":
-    # 简单测试
+    # 只有直接运行本文件时才执行：测试代码或命令行入口
     print("Running tests...")
-    assert function_one("test") == True
-    print("All tests passed!")
+    main()
 ```
 
-**为什么需要 `if __name__ == "__main__"`？**
+它的作用是**区分“文件被直接运行”和“文件被导入”**：只有当这个文件被直接运行时，`if` 里的代码才执行；被别的文件导入时则跳过。这样同一个文件既能被别人 `import` 当库用，又能自己直接跑做演示或当入口。
 
-```python
-# module.py
-def hello():
-    print("Hello from module!")
-
-print("This runs on import")
-
-if __name__ == "__main__":
-    print("This only runs when executed directly")
-    hello()
-
-# 场景 1: 直接运行 python module.py
-# 输出:
-# This runs on import
-# This only runs when executed directly
-# Hello from module!
-
-# 场景 2: 被导入 from module import hello
-# 输出:
-# This runs on import
-# (不会执行 if 块中的内容)
-```
-
-每个 `.py` 文件都有一个内置变量 `__name__`：被直接运行时它的值是 `"__main__"`，被导入时它的值是模块名。因此这个判断能让“直接运行才执行”的代码（测试、命令行入口）和“被导入时要执行”的代码分开。
+作为导览，这里只需认得它、知道它大概干什么。至于 `__name__` 这个内置变量到底取什么值、模块被导入时背后发生了什么——这些机制详见《模块与包》篇。
 
 ## 3. 完整的示例文件
 
