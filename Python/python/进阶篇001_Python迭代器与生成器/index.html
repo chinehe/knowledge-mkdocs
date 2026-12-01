@@ -1,0 +1,2586 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://chinehe.github.io/knowledge-mkdocs/Python/python/%E8%BF%9B%E9%98%B6%E7%AF%87001_Python%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/">
+      
+      
+        <link rel="prev" href="../%E5%9F%BA%E7%A1%80%E7%AF%87014_Python%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E5%92%8C%E5%8C%85/">
+      
+      
+        <link rel="next" href="../../engineering/Python%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87007_Python%E9%A1%B9%E7%9B%AE%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>迭代器与生成器 - ChineHe Knowledge</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-可迭代协议for-循环背后发生了什么" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="ChineHe Knowledge" class="md-header__button md-logo" aria-label="ChineHe Knowledge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ChineHe Knowledge
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              迭代器与生成器
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Computer%26Network/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95%E6%A6%82%E8%BF%B0/" class="md-tabs__link">
+          
+  
+  
+  计算机与网络
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Golang/golang/Golang%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E7%AF%87001_Golang%E7%AE%80%E4%BB%8B/" class="md-tabs__link">
+          
+  
+  
+  Golang
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87001_%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Python%E8%AF%AD%E8%A8%80%E6%A6%82%E5%BF%B5%E3%80%81%E5%8E%86%E5%8F%B2%E3%80%81%E7%89%B9%E6%80%A7/" class="md-tabs__link">
+          
+  
+  
+  Python
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../ai/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-tabs__link">
+          
+  
+  
+  AI
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E5%89%8D%E7%AB%AF/engineering/%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87001_%E4%BB%8E%E9%9B%B6%E5%88%9D%E5%A7%8B%E5%8C%96Vue3%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%89%8D%E7%AB%AF/" class="md-tabs__link">
+          
+  
+  
+  前端
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/redis/Redis%E5%85%A5%E9%97%A8%E7%AF%87001_Redis%E7%AE%80%E4%BB%8B%E4%B8%8E%E7%89%B9%E6%80%A7/" class="md-tabs__link">
+          
+  
+  
+  数据库与缓存
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../DevOps/Docker/Docker%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/" class="md-tabs__link">
+          
+  
+  
+  DevOps
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  About
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="ChineHe Knowledge" class="md-nav__button md-logo" aria-label="ChineHe Knowledge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ChineHe Knowledge
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../Computer%26Network/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95/%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95%E6%A6%82%E8%BF%B0/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机与网络
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../Golang/golang/Golang%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E7%AF%87001_Golang%E7%AE%80%E4%BB%8B/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Golang
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87001_%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Python%E8%AF%AD%E8%A8%80%E6%A6%82%E5%BF%B5%E3%80%81%E5%8E%86%E5%8F%B2%E3%80%81%E7%89%B9%E6%80%A7/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言基础
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言进阶
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    语言进阶
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代器与生成器
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迭代器与生成器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-可迭代协议for-循环背后发生了什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 可迭代协议：for 循环背后发生了什么
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 可迭代协议：for 循环背后发生了什么">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-可迭代对象与迭代器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. 可迭代对象与迭代器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-iter-与-next-与-stopiteration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. iter() 与 next() 与 StopIteration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-for-循环的等价脱糖" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. for 循环的等价脱糖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-为什么迭代器自己也要实现-iter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. 为什么迭代器自己也要实现 iter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-容器可反复遍历迭代器一次性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5. 容器可反复遍历，迭代器一次性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-自定义迭代器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 自定义迭代器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 自定义迭代器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-自己既是容器又是迭代器一次性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. 自己既是容器又是迭代器（一次性）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-容器与迭代器分离可反复遍历" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. 容器与迭代器分离（可反复遍历）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-生成器函数-yield" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 生成器函数 yield
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 生成器函数 yield">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-含-yield-即生成器函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. 含 yield 即生成器函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-暂停与恢复冻结现场" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. 暂停与恢复：冻结现场
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-用生成器替掉迭代器类" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. 用生成器替掉迭代器类
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-生成器表达式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 生成器表达式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 生成器表达式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-语法与惰性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. 语法与惰性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-与列表推导式如何选" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. 与列表推导式如何选
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-作唯一实参时省括号" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. 作唯一实参时省括号
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-yield-from委托给另一个可迭代对象" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. yield from：委托给另一个可迭代对象
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. yield from：委托给另一个可迭代对象">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-逐个转交语义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. 逐个转交语义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-拼接与递归展平" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. 拼接与递归展平
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-itertools-常用工具" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. itertools 常用工具
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. itertools 常用工具">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-无限迭代器-count--cycle--repeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. 无限迭代器 count / cycle / repeat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-islice给迭代器切片" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. islice：给迭代器切片
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-chain拼接多个可迭代对象" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. chain：拼接多个可迭代对象
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-groupby按相邻-key-分组" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. groupby：按相邻 key 分组
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-惰性求值的工程价值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 惰性求值的工程价值
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 惰性求值的工程价值">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-恒定内存处理大数据文件逐行迭代" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. 恒定内存处理大数据：文件逐行迭代
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-流水线组合中间不物化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. 流水线组合，中间不物化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-短路与无限序列" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. 短路与无限序列
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../engineering/Python%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87007_Python%E9%A1%B9%E7%9B%AE%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程化
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../fastapi/FastAPI%E5%9F%BA%E7%A1%80%E7%AF%87001_%E5%BA%94%E7%94%A8%E5%85%A5%E5%8F%A3%E3%80%81%E8%B7%AF%E7%94%B1%E4%B8%8E%E9%A1%B9%E7%9B%AE%E5%88%86%E5%B1%82/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastAPI框架
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../sqlalchemy/SQLAlchemy%E5%9F%BA%E7%A1%80%E7%AF%87001_%E5%BC%82%E6%AD%A5%E5%BC%95%E6%93%8E%E3%80%81%E4%BC%9A%E8%AF%9D%E4%B8%8E%E6%A8%A1%E5%9E%8B%E5%AE%9A%E4%B9%89/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQLAlchemy
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../ai/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%A2%86%E5%9F%9F%E7%83%AD%E9%97%A8%26%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E6%A2%B3%E7%90%86/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../%E5%89%8D%E7%AB%AF/engineering/%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96%E7%AF%87001_%E4%BB%8E%E9%9B%B6%E5%88%9D%E5%A7%8B%E5%8C%96Vue3%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%89%8D%E7%AB%AF/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    前端
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/redis/Redis%E5%85%A5%E9%97%A8%E7%AF%87001_Redis%E7%AE%80%E4%BB%8B%E4%B8%8E%E7%89%B9%E6%80%A7/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库与缓存
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../../DevOps/Docker/Docker%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-可迭代协议for-循环背后发生了什么" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 可迭代协议：for 循环背后发生了什么
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 可迭代协议：for 循环背后发生了什么">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-可迭代对象与迭代器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. 可迭代对象与迭代器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-iter-与-next-与-stopiteration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. iter() 与 next() 与 StopIteration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-for-循环的等价脱糖" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. for 循环的等价脱糖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-为什么迭代器自己也要实现-iter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. 为什么迭代器自己也要实现 iter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-容器可反复遍历迭代器一次性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5. 容器可反复遍历，迭代器一次性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-自定义迭代器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 自定义迭代器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 自定义迭代器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-自己既是容器又是迭代器一次性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. 自己既是容器又是迭代器（一次性）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-容器与迭代器分离可反复遍历" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. 容器与迭代器分离（可反复遍历）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-生成器函数-yield" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 生成器函数 yield
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 生成器函数 yield">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-含-yield-即生成器函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. 含 yield 即生成器函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-暂停与恢复冻结现场" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. 暂停与恢复：冻结现场
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-用生成器替掉迭代器类" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. 用生成器替掉迭代器类
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-生成器表达式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 生成器表达式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 生成器表达式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-语法与惰性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. 语法与惰性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-与列表推导式如何选" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. 与列表推导式如何选
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-作唯一实参时省括号" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. 作唯一实参时省括号
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-yield-from委托给另一个可迭代对象" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. yield from：委托给另一个可迭代对象
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. yield from：委托给另一个可迭代对象">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-逐个转交语义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. 逐个转交语义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-拼接与递归展平" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. 拼接与递归展平
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-itertools-常用工具" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. itertools 常用工具
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. itertools 常用工具">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-无限迭代器-count--cycle--repeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. 无限迭代器 count / cycle / repeat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-islice给迭代器切片" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. islice：给迭代器切片
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-chain拼接多个可迭代对象" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. chain：拼接多个可迭代对象
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-groupby按相邻-key-分组" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. groupby：按相邻 key 分组
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-惰性求值的工程价值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 惰性求值的工程价值
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 惰性求值的工程价值">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-恒定内存处理大数据文件逐行迭代" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. 恒定内存处理大数据：文件逐行迭代
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-流水线组合中间不物化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. 流水线组合，中间不物化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-短路与无限序列" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. 短路与无限序列
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../%E5%9F%BA%E7%A1%80%E7%AF%87001_%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3Python%E8%AF%AD%E8%A8%80%E6%A6%82%E5%BF%B5%E3%80%81%E5%8E%86%E5%8F%B2%E3%80%81%E7%89%B9%E6%80%A7/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Python
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    语言进阶
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>迭代器与生成器</h1>
+
+<blockquote>
+<p>本篇讲 Python 的迭代器与生成器：从 <code>for</code> 循环赖以工作的“可迭代协议”讲起，到如何自己实现迭代器、如何用生成器 <code>yield</code> 一个函数顶掉一整个迭代器类，再到 <code>yield from</code>、标准库 <code>itertools</code>，最后落到这套机制真正的价值——惰性求值。
+这是 Python 区别于多数语言、也是大量框架（如 Web 框架的流式响应、测试框架的 fixture）底层大量使用的机制，吃透它才能看懂地道代码。</p>
+</blockquote>
+<p>Python 把“能被 <code>for</code> 遍历”抽象成了一套统一协议。无论是内置的 <code>list</code>、<code>str</code>、<code>dict</code>，还是文件对象、数据库游标、网络数据流，只要遵守这套协议，就能用同样的 <code>for x in obj</code> 去消费。理解这套协议，是理解后面一切的地基。</p>
+<h2 id="1-可迭代协议for-循环背后发生了什么">1. 可迭代协议：for 循环背后发生了什么</h2>
+<h3 id="11-可迭代对象与迭代器">1.1. 可迭代对象与迭代器</h3>
+<p>先区分两个很容易混的概念：</p>
+<ul>
+<li><strong>可迭代对象（iterable）</strong>：能被 <code>for</code> 遍历的东西。判断标准是“它实现了 <code>__iter__()</code> 方法”。<code>list</code>、<code>tuple</code>、<code>dict</code>、<code>set</code>、<code>str</code>、<code>range</code>、文件对象都是可迭代对象。</li>
+<li><strong>迭代器（iterator）</strong>：真正“记录遍历到哪了”的对象。判断标准是“它实现了 <code>__next__()</code> 方法”。每调一次 <code>__next__()</code> 吐出下一个值，没有值了就抛 <code>StopIteration</code>。</li>
+</ul>
+<p>两者的核心分工：<strong>可迭代对象不自己记录进度，迭代器才记录进度</strong>。一个 <code>list</code> 之所以能被 <code>for</code> 遍历很多遍，正是因为每次遍历都从它身上拿到一个全新的、从头开始的迭代器。</p>
+<h3 id="12-iter-与-next-与-stopiteration">1.2. iter() 与 next() 与 StopIteration</h3>
+<p>两个内置函数分别对应上面两个协议方法：</p>
+<ul>
+<li><code>iter(x)</code> → 调用 <code>x.__iter__()</code>，<strong>从一个可迭代对象拿到一个迭代器</strong>；</li>
+<li><code>next(it)</code> → 调用 <code>it.__next__()</code>，<strong>从迭代器取下一个值</strong>，取尽后抛 <code>StopIteration</code>。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+
+<span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>            <span class="c1"># 从可迭代对象拿到迭代器</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>            <span class="c1"># &lt;class &#39;list_iterator&#39;&gt;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>            <span class="c1"># 10</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>            <span class="c1"># 20</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>            <span class="c1"># 30</span>
+
+<span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>                   <span class="c1"># 再取就抛 StopIteration</span>
+</code></pre></div>
+<p><code>StopIteration</code> 不是“出错”，而是迭代器用来表示“没有更多元素了”的正常信号。手动用 <code>next</code> 时需要自己捕获它：</p>
+<div class="highlight"><pre><span></span><code><span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>
+    <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;取尽了&quot;</span><span class="p">)</span>
+        <span class="k">break</span>
+</code></pre></div>
+<h3 id="13-for-循环的等价脱糖">1.3. for 循环的等价脱糖</h3>
+<p>把上面两步合起来，就是 <code>for</code> 的真实工作方式。<code>for x in data:</code> 本质上等价于：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># for x in data:</span>
+<span class="c1">#     循环体</span>
+<span class="c1"># 等价于下面这段：</span>
+<span class="n">_it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>           <span class="c1"># 1. 先拿到迭代器</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">_it</span><span class="p">)</span>      <span class="c1"># 2. 反复取下一个</span>
+    <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>  <span class="c1"># 3. 取尽了就停</span>
+        <span class="k">break</span>
+    <span class="n">循环体</span>
+</code></pre></div>
+<p>记住这三步（先 <code>iter</code> 一次、再反复 <code>next</code>、靠 <code>StopIteration</code> 收尾），后面几乎所有现象都能从这里推出来。不只是 <code>for</code>，所有“消费可迭代对象”的地方——<code>list()</code>、<code>tuple()</code>、<code>sum()</code>、<code>max()</code>、<code>zip()</code>、<code>in</code>、以及解包 <code>a, b, c = obj</code>——第一步都是先对参数调用 <code>iter()</code>。</p>
+<h3 id="14-为什么迭代器自己也要实现-iter">1.4. 为什么迭代器自己也要实现 <strong>iter</strong></h3>
+<p>很多说法把协议简化成“可迭代对象有 <code>__iter__</code>、迭代器有 <code>__next__</code>”，听起来像干净的二分。但 Python 的真实规定是：</p>
+<blockquote>
+<p><strong>一个合格的迭代器，必须同时实现 <code>__next__</code> 和 <code>__iter__</code>，并且 <code>__iter__</code> 返回自身（<code>return self</code>）。</strong> 也就是说，迭代器本身也是一个可迭代对象。</p>
+</blockquote>
+<p>原因正是 1.3 说的：所有消费点第一步都要 <code>iter()</code>。如果一个对象只实现了 <code>__next__</code>、没有 <code>__iter__</code>，那它无法通过 <code>iter()</code> 这一关，不能直接进 <code>for</code>、也不能喂给 <code>list()</code> / <code>sum()</code>，会报 <code>TypeError: ... object is not iterable</code>。</p>
+<p>让 <code>__iter__</code> 返回自身，带来一个实用场景——<strong>先手动取几个，再用 <code>for</code> 接着遍历剩下的</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>            <span class="c1"># 1  —— 先手动消费一个</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">it</span><span class="p">:</span>               <span class="c1"># for 对 it 调 iter(it)，返回 it 自身（进度还在 2）</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>               <span class="c1"># 2 3 4 5  —— 从上次停下处接着走</span>
+</code></pre></div>
+<p><code>for x in it</code> 这行会对 <code>it</code> 调 <code>iter(it)</code>；因为迭代器的 <code>__iter__</code> 返回它自己（且进度保留），<code>for</code> 才能从 <code>next</code> 停下的地方继续。写迭代器时，<code>__iter__(self): return self</code> 基本是固定搭配。</p>
+<h3 id="15-容器可反复遍历迭代器一次性">1.5. 容器可反复遍历，迭代器一次性</h3>
+<p>迭代器的进度存在它自己身上，所以<strong>遍历一遍就耗尽了</strong>，再遍历什么都没有。而像 <code>list</code> 这样的容器可以反复遍历，是因为它每次被 <code>iter()</code> 时都<strong>新建一个全新的迭代器</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span> <span class="ow">is</span> <span class="nb">iter</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>  <span class="c1"># False —— iter(list) 返回的是另一个迭代器对象，不是 list 自己</span>
+
+<span class="n">a</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>             <span class="c1"># 同一个 list，iter 出两个互相独立的迭代器</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>             <span class="c1"># 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>             <span class="c1"># 2</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>             <span class="c1"># 1  —— b 有自己的进度，从头开始</span>
+</code></pre></div>
+<p>“容器每次产出新迭代器 → 可反复遍历”“迭代器自带进度 → 一次性”这组对照，是后面理解生成器“为什么一次性”的钥匙。</p>
+<h2 id="2-自定义迭代器">2. 自定义迭代器</h2>
+<p>让自己写的类能被 <code>for</code> 遍历，只要按协议实现对应方法即可。有两种范式。</p>
+<h3 id="21-自己既是容器又是迭代器一次性">2.1. 自己既是容器又是迭代器（一次性）</h3>
+<p>最省事的写法：让一个类同时实现 <code>__iter__</code>（返回自身）和 <code>__next__</code>。它既是可迭代对象、又是自己的迭代器。</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Countdown</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;从 n 倒数到 1&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="n">n</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Countdown&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span>                 <span class="c1"># 我自己就是迭代器</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">StopIteration</span>     <span class="c1"># 没有更多了，用异常收尾</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">value</span>
+</code></pre></div>
+<p>它能正常进 <code>for</code>、喂给 <code>list()</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">cd</span> <span class="o">=</span> <span class="n">Countdown</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">cd</span><span class="p">))</span>                     <span class="c1"># [3, 2, 1]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">cd</span><span class="p">))</span>                     <span class="c1"># []  —— 进度耗尽，自迭代器是一次性的</span>
+</code></pre></div>
+<p>缺点就是<strong>一次性</strong>：进度 <code>self.current</code> 存在对象自己身上，遍历一遍就空了。</p>
+<h3 id="22-容器与迭代器分离可反复遍历">2.2. 容器与迭代器分离（可反复遍历）</h3>
+<p>要支持反复遍历，就模仿 <code>list</code> 的做法：让容器的 <code>__iter__</code> <strong>每次都返回一个新建的迭代器</strong>，进度记在那个独立迭代器上，容器自己不记进度。</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">NumberRange</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;可反复遍历的容器：[start, end)&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">start</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">=</span> <span class="n">end</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;NumberRangeIterator&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">NumberRangeIterator</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">)</span>   <span class="c1"># 每次都给一个新的</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">NumberRangeIterator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;真正记录进度的迭代器&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="n">start</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">=</span> <span class="n">end</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;NumberRangeIterator&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">StopIteration</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">value</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">nr</span> <span class="o">=</span> <span class="n">NumberRange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">nr</span><span class="p">))</span>                     <span class="c1"># [1, 2, 3]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">nr</span><span class="p">))</span>                     <span class="c1"># [1, 2, 3]  —— 每次 iter 都是新迭代器，可反复遍历</span>
+</code></pre></div>
+<p>两种范式的取舍：需要反复遍历同一个数据源，就把容器和迭代器分开；只需遍历一次，自迭代器更省事。不过——这一整套样板（<code>__init__</code> 存进度、<code>__next__</code> 判边界、手动 <code>raise StopIteration</code>）其实都能用生成器消掉，见下一节。</p>
+<h2 id="3-生成器函数-yield">3. 生成器函数 yield</h2>
+<h3 id="31-含-yield-即生成器函数">3.1. 含 yield 即生成器函数</h3>
+<p>规则极简单：<strong>函数体里只要出现 <code>yield</code>，这个函数就是“生成器函数”。</strong> 它有两个和普通函数截然不同的行为。</p>
+<p>第一，<strong>调用它不执行函数体，而是返回一个“生成器对象”</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">gen</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;开始&quot;</span><span class="p">)</span>
+    <span class="k">yield</span> <span class="mi">1</span>
+
+<span class="n">g</span> <span class="o">=</span> <span class="n">gen</span><span class="p">()</span>                  <span class="c1"># 注意：这里 &quot;开始&quot; 不会打印！只是拿到生成器对象</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>             <span class="c1"># &lt;class &#39;generator&#39;&gt;</span>
+</code></pre></div>
+<p>这个生成器对象<strong>天生就是一个迭代器</strong>——<code>__iter__</code>（自动返回 self）和 <code>__next__</code> 都由 Python 帮你实现好了。所以第 2 节那些手写的协议方法，用生成器时一个都不用写。</p>
+<h3 id="32-暂停与恢复冻结现场">3.2. 暂停与恢复：冻结现场</h3>
+<p>第二，<strong>每次 <code>next()</code> 执行到下一个 <code>yield</code> 就暂停并吐值，下次 <code>next()</code> 从暂停处继续</strong>。这是生成器的灵魂。普通函数一进一出、局部变量用完就销毁；生成器函数碰到 <code>yield</code> 会<strong>冻结现场</strong>——局部变量、执行到第几行，全部保留，把 <code>yield</code> 后面的值交出去；下次 <code>next()</code> 时从 <code>yield</code> 的下一行<strong>解冻继续</strong>。函数执行到末尾（或遇到 <code>return</code>）时，自动帮你抛 <code>StopIteration</code>。</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">three_steps</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  &gt;&gt;&gt; 进入函数&quot;</span><span class="p">)</span>
+    <span class="k">yield</span> <span class="s2">&quot;A&quot;</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  &gt;&gt;&gt; 从 A 之后继续&quot;</span><span class="p">)</span>
+    <span class="k">yield</span> <span class="s2">&quot;B&quot;</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  &gt;&gt;&gt; 从 B 之后继续&quot;</span><span class="p">)</span>
+    <span class="k">yield</span> <span class="s2">&quot;C&quot;</span>
+
+
+<span class="n">g</span> <span class="o">=</span> <span class="n">three_steps</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;拿到生成器，函数体还没跑&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>             <span class="c1"># 执行到第一个 yield，吐 &quot;A&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>             <span class="c1"># 从 A 之后继续，吐 &quot;B&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>             <span class="c1"># 从 B 之后继续，吐 &quot;C&quot;</span>
+</code></pre></div>
+<p>运行后会输出（注意 <code>print</code> 的交错顺序，这是“暂停/恢复”的铁证）：</p>
+<div class="highlight"><pre><span></span><code>拿到生成器，函数体还没跑
+  &gt;&gt;&gt; 进入函数
+A
+  &gt;&gt;&gt; 从 A 之后继续
+B
+  &gt;&gt;&gt; 从 B 之后继续
+C
+</code></pre></div>
+<p>再调一次 <code>next(g)</code> 会从 <code>"C"</code> 之后继续、走到函数末尾，抛 <code>StopIteration</code>。</p>
+<h3 id="33-用生成器替掉迭代器类">3.3. 用生成器替掉迭代器类</h3>
+<p>第 2.2 节那十几行的“容器 + 迭代器”两个类，用一个生成器函数的几行逻辑就能等价实现：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">number_range</span><span class="p">(</span><span class="n">start</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="n">start</span>
+    <span class="k">while</span> <span class="n">current</span> <span class="o">&lt;</span> <span class="n">end</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">current</span>
+        <span class="n">current</span> <span class="o">+=</span> <span class="mi">1</span>
+</code></pre></div>
+<p>对照 <code>NumberRangeIterator</code>：局部变量 <code>current</code> 扮演了之前的 <code>self.current</code>，<code>while</code> 的条件就是之前 <code>__next__</code> 里的边界判断，<code>yield</code> 吐值 + 函数结束自动 <code>StopIteration</code>，替掉了手写的 <code>return</code> + <code>raise</code>。进度由生成器自己冻结保存，完全不用操心。它能像任何迭代器一样用：</p>
+<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">number_range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)))</span>    <span class="c1"># [1, 2, 3, 4]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">number_range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">101</span><span class="p">)))</span>   <span class="c1"># 5050</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">number_range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                        <span class="c1"># 1 2 3</span>
+</code></pre></div>
+<p>需要注意：生成器对象和自迭代器一样是<strong>一次性</strong>的——<code>g = number_range(1, 5)</code> 遍历完就空了。但 <code>list(number_range(1, 5))</code> 每次都重新调用函数、拿到新的生成器对象，所以能反复用。</p>
+<h2 id="4-生成器表达式">4. 生成器表达式</h2>
+<h3 id="41-语法与惰性">4.1. 语法与惰性</h3>
+<p>把列表推导式的方括号换成圆括号，就是生成器表达式。差别只在一件关键的事上：</p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span><span class="n">x</span> <span class="o">*</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">]</span>        <span class="c1"># 列表推导式 → 立刻算完，返回一个完整的 list</span>
+<span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">)</span>        <span class="c1"># 生成器表达式 → 什么都不先算，返回一个生成器对象（惰性）</span>
+</code></pre></div>
+<ul>
+<li><strong>列表推导式是“急切（eager）”的</strong>：当场把所有元素算出来塞进 list，占用 N 个元素的内存。</li>
+<li><strong>生成器表达式是“惰性（lazy）”的</strong>：啥也不先算，返回一个生成器；每 <code>next()</code> 一次才现算一个值，全程只占 1 个元素的内存。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">gen</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>           <span class="c1"># &lt;class &#39;generator&#39;&gt;  —— 不是 list</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>           <span class="c1"># 0  —— 这时才算第一个</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>           <span class="c1"># 2</span>
+</code></pre></div>
+<p>生成器表达式同样支持 <code>if</code> 过滤，也同样是一次性的：</p>
+<div class="highlight"><pre><span></span><code><span class="n">evens</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">evens</span><span class="p">))</span>         <span class="c1"># [0, 2, 4, 6, 8]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">evens</span><span class="p">))</span>         <span class="c1"># []  —— 已耗尽</span>
+</code></pre></div>
+<h3 id="42-与列表推导式如何选">4.2. 与列表推导式如何选</h3>
+<ul>
+<li>结果要<strong>反复用 / 取下标 / 求 <code>len</code> / 切片</strong> → 用列表推导式（拿到真正的 list）；</li>
+<li>结果<strong>只遍历一次</strong>，尤其数据量大或要喂给聚合函数 → 用生成器表达式，省内存。</li>
+</ul>
+<h3 id="43-作唯一实参时省括号">4.3. 作唯一实参时省括号</h3>
+<p>生成器表达式最常见的用法是直接喂给 <code>sum</code> / <code>max</code> / <code>min</code> / <code>any</code> / <code>all</code> / <code>"".join</code> 这类“吃可迭代对象”的函数。当它是函数的<strong>唯一实参</strong>时，外层函数的圆括号可以兼作生成器表达式的括号，不必写两层：</p>
+<div class="highlight"><pre><span></span><code><span class="nb">sum</span><span class="p">((</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>    <span class="c1"># 可以这样</span>
+<span class="nb">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>      <span class="c1"># 更常见：省掉内层括号</span>
+</code></pre></div>
+<p>这么写的好处是<strong>不会先建中间 list</strong>。<code>sum([x * x for x in range(10 ** 8)])</code> 会先造一个一亿元素的 list，极可能撑爆内存；<code>sum(x * x for x in range(10 ** 8))</code> 则一个一个算、一个一个加，内存恒定。</p>
+<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">)))</span>            <span class="c1"># 385</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="s2">&quot;abc&quot;</span><span class="p">,</span> <span class="s2">&quot;ab&quot;</span><span class="p">]))</span>     <span class="c1"># 3</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">any</span><span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mi">100</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>              <span class="c1"># False</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>               <span class="c1"># True</span>
+</code></pre></div>
+<h2 id="5-yield-from委托给另一个可迭代对象">5. yield from：委托给另一个可迭代对象</h2>
+<h3 id="51-逐个转交语义">5.1. 逐个转交语义</h3>
+<p>有时一个生成器想把“另一个可迭代对象里的值，原样一个个转交出去”。朴素写法是手写一个 <code>for</code> 转发：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">chain_two</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">a</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">x</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">b</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">x</span>
+</code></pre></div>
+<p><code>yield from</code> 就是这段 <code>for ... yield x</code> 的语法糖，一行顶一个循环：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">chain_two</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">yield from</span> <span class="n">a</span>
+    <span class="k">yield from</span> <span class="n">b</span>
+</code></pre></div>
+<p>记法：<strong><code>yield from 可迭代对象</code> = 把这个可迭代对象里的每个值逐个 <code>yield</code> 出去</strong>。注意是逐个转交，不是把整个对象当成一个值 <code>yield</code>。两者区别：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">wrong</span><span class="p">():</span>
+    <span class="k">yield</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>        <span class="c1"># 只 yield 一个值：整个 list</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">right</span><span class="p">():</span>
+    <span class="k">yield from</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>   <span class="c1"># yield 三个值：1、2、3</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">wrong</span><span class="p">()))</span>       <span class="c1"># [[1, 2, 3]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">right</span><span class="p">()))</span>       <span class="c1"># [1, 2, 3]</span>
+</code></pre></div>
+<h3 id="52-拼接与递归展平">5.2. 拼接与递归展平</h3>
+<p>用途之一是把多个数据源拼成一条流：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">chain_all</span><span class="p">(</span><span class="o">*</span><span class="n">iterables</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">iterables</span><span class="p">:</span>
+        <span class="k">yield from</span> <span class="n">it</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">chain_all</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;ab&quot;</span><span class="p">)))</span>   <span class="c1"># [1, 2, 3, 4, &#39;a&#39;, &#39;b&#39;]</span>
+</code></pre></div>
+<p><code>yield from</code> 配递归尤其顺手，因为被委托的对象可以是“生成器自己”。把任意深度的嵌套 list 拍平成一维：</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">flatten</span><span class="p">(</span><span class="n">nested</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">nested</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">yield from</span> <span class="n">flatten</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>   <span class="c1"># 子列表 → 递归，把递归结果逐个转交</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">item</span>                 <span class="c1"># 普通元素 → 直接吐</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">flatten</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]],</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="p">[</span><span class="mi">8</span><span class="p">]]]])))</span>   <span class="c1"># [1, 2, 3, 4, 5, 6, 7, 8]</span>
+</code></pre></div>
+<p>这段改用 <code>for x in flatten(item): yield x</code> 也能跑，但 <code>yield from</code> 更贴合意图：子生成器产出的每个值，接着往上一层转交。</p>
+<blockquote>
+<p>补充（进阶，初学可跳过）：<code>yield from</code> 除了转发值，还会把外部通过 <code>.send()</code> / <code>.throw()</code> 送进来的数据转发给子生成器，并接住子生成器 <code>return</code> 的返回值。这在用生成器实现协程时才会用到，日常把它当“委托逐个转交”理解即可。</p>
+</blockquote>
+<h2 id="6-itertools-常用工具">6. itertools 常用工具</h2>
+<p><code>itertools</code> 是标准库里一组“返回迭代器、全程惰性”的工具函数，第 5 节手写的 <code>chain_all</code> 它早就内置了。用前先 <code>import itertools</code>，或按需 <code>from itertools import ...</code>。下面挑最常用的几个。</p>
+<h3 id="61-无限迭代器-count--cycle--repeat">6.1. 无限迭代器 count / cycle / repeat</h3>
+<p>这三个会<strong>永远</strong>产出值，必须配合“截断”手段（<code>islice</code>、循环里 <code>break</code> 等）使用，否则死循环。</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">count</span><span class="p">,</span> <span class="n">cycle</span><span class="p">,</span> <span class="n">repeat</span>
+
+<span class="c1"># count(start, step)：无限计数</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">count</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>               <span class="c1"># 10, 15, 20, ...</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">25</span><span class="p">:</span>
+        <span class="k">break</span>
+
+<span class="c1"># cycle(iterable)：把一个序列无限循环</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">cycle</span><span class="p">(</span><span class="s2">&quot;AB&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="nb">next</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)])</span>     <span class="c1"># [&#39;A&#39;, &#39;B&#39;, &#39;A&#39;, &#39;B&#39;, &#39;A&#39;]</span>
+
+<span class="c1"># repeat(value, times)：重复某个值，times 省略则无限</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">repeat</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>              <span class="c1"># [9, 9, 9]</span>
+</code></pre></div>
+<h3 id="62-islice给迭代器切片">6.2. islice：给迭代器切片</h3>
+<p>生成器 / 迭代器<strong>不能用 <code>it[1:5]</code> 切片</strong>（它没有 <code>__getitem__</code>）。要取“第几个到第几个”，用 <code>islice</code>，参数和普通切片一致 <code>islice(可迭代, start, stop, step)</code>，或只给一个 <code>stop</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">islice</span><span class="p">,</span> <span class="n">count</span>
+
+<span class="c1"># 从无限的 count 里取前 5 个 —— 这是截断无限迭代器的标准手段</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">islice</span><span class="p">(</span><span class="n">count</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="mi">5</span><span class="p">)))</span>       <span class="c1"># [0, 10, 20, 30, 40]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">islice</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">),</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>  <span class="c1"># [2, 5, 8]</span>
+</code></pre></div>
+<h3 id="63-chain拼接多个可迭代对象">6.3. chain：拼接多个可迭代对象</h3>
+<p>把若干可迭代对象首尾相接成一条流，等价于第 5 节手写的 <code>chain_all</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">chain</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">chain</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;ab&quot;</span><span class="p">)))</span>   <span class="c1"># [1, 2, 3, 4, &#39;a&#39;, &#39;b&#39;]</span>
+</code></pre></div>
+<h3 id="64-groupby按相邻-key-分组">6.4. groupby：按相邻 key 分组</h3>
+<p><code>groupby(可迭代, key=函数)</code> 把<strong>相邻的、key 相同</strong>的元素归成一组，产出 <code>(key值, 该组的子迭代器)</code>。它有两个必须知道的坑。</p>
+<p><strong>坑一：只合并相邻元素，不做全局分组。</strong> 想按某个字段真正分组，必须<strong>先按同一个 key 排序</strong>，让相同 key 的元素挨到一起：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">groupby</span>
+
+<span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;apple&quot;</span><span class="p">,</span> <span class="s2">&quot;avocado&quot;</span><span class="p">,</span> <span class="s2">&quot;banana&quot;</span><span class="p">,</span> <span class="s2">&quot;blueberry&quot;</span><span class="p">,</span> <span class="s2">&quot;cherry&quot;</span><span class="p">]</span>
+<span class="n">words</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">w</span><span class="p">:</span> <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>          <span class="c1"># 先排序！否则分组会乱</span>
+<span class="k">for</span> <span class="n">first_letter</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groupby</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">w</span><span class="p">:</span> <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">first_letter</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">group</span><span class="p">))</span>
+</code></pre></div>
+<p>运行后会输出：</p>
+<div class="highlight"><pre><span></span><code>a [&#39;apple&#39;, &#39;avocado&#39;]
+b [&#39;banana&#39;, &#39;blueberry&#39;]
+c [&#39;cherry&#39;]
+</code></pre></div>
+<ul>
+<li><strong>现象</strong>：不排序直接 <code>groupby</code>，同一个 key 的元素若没挨在一起，会被拆成多个组。</li>
+<li><strong>原因</strong>：<code>groupby</code> 只比较“相邻”元素的 key，key 一变就开一个新组。</li>
+<li><strong>解决</strong>：先用同一个 key 函数 <code>sort</code>（或 <code>sorted</code>），再 <code>groupby</code>。</li>
+</ul>
+<p><strong>坑二：那个 <code>group</code> 是惰性子迭代器，且共享底层数据。</strong> 一旦进入下一组，上一组的 <code>group</code> 就失效了。所以要留着用，必须当场 <code>list(group)</code> 物化，不能把 <code>group</code> 本身存起来留到循环外。</p>
+<h2 id="7-惰性求值的工程价值">7. 惰性求值的工程价值</h2>
+<p>前面讲的都是“怎么用”，这一节回答“为什么要有这套东西”。迭代器 / 生成器带来的惰性求值，核心价值有三个。</p>
+<h3 id="71-恒定内存处理大数据文件逐行迭代">7.1. 恒定内存处理大数据：文件逐行迭代</h3>
+<p>最典型的例子是<strong>文件对象本身就是一个逐行迭代器</strong>。直接 <code>for line in f</code> 是一次读一行、用完即弃，内存只占一行；而 <code>f.readlines()</code> 会把整个文件一次性读进内存。处理几个 GB 的日志时，差别就是“跑得动”和“内存溢出”。</p>
+<div class="highlight"><pre><span></span><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;access.log&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>             <span class="c1"># 惰性：一次一行，再大的文件也不爆内存</span>
+        <span class="k">if</span> <span class="s2">&quot;ERROR&quot;</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">())</span>
+</code></pre></div>
+<p>（<code>with open(...)</code> 的文件读写细节见《输入与输出》；这里只强调文件对象天然是惰性逐行迭代器这一点。）</p>
+<h3 id="72-流水线组合中间不物化">7.2. 流水线组合，中间不物化</h3>
+<p>多个生成器可以首尾相接搭成“流水线”，像 Unix 管道 <code>cat | grep | awk</code>。每一级都惰性，<strong>全程不会在任何一步造出完整的中间 list</strong>，数据一个一个流过所有阶段：</p>
+<div class="highlight"><pre><span></span><code><span class="n">numbers</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1_000_001</span><span class="p">)</span>                <span class="c1"># 一百万，range 本身就惰性</span>
+<span class="n">squares</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numbers</span><span class="p">)</span>           <span class="c1"># 级 1：平方</span>
+<span class="n">evens</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">squares</span> <span class="k">if</span> <span class="n">s</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>   <span class="c1"># 级 2：过滤偶数</span>
+<span class="c1"># 到这里一个值都还没真正算，evens 只是一张&quot;配方&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">islice</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">islice</span><span class="p">(</span><span class="n">evens</span><span class="p">,</span> <span class="mi">5</span><span class="p">)))</span>                 <span class="c1"># 只取前 5 个求和：4+16+36+64+100 = 220</span>
+</code></pre></div>
+<h3 id="73-短路与无限序列">7.3. 短路与无限序列</h3>
+<p>因为是“要一个算一个”，配合 <code>next</code> / <code>any</code> / <code>all</code> / <code>islice</code> 可以<strong>半路喊停</strong>，根本不扫完全部数据，甚至能在<strong>无限序列</strong>上安全操作：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">count</span>
+
+<span class="c1"># count(1) 是无限的，但 next 找到第一个满足条件的就停下</span>
+<span class="n">first_big_square</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">count</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">first_big_square</span><span class="p">)</span>        <span class="c1"># 1024（即 32 * 32）</span>
+</code></pre></div>
+<p>一句话收口：<strong>急切（list）= 立刻全算、占满内存、适合反复用；惰性（迭代器 / 生成器）= 按需现算、恒定内存、可组合、可短路、能表达无限。</strong> 数据量大、只过一遍、或要搭流水线时，优先选惰性。</p>
+<h2 id="8-小结">8. 小结</h2>
+<ul>
+<li><strong>可迭代协议</strong>：可迭代对象实现 <code>__iter__</code>，迭代器同时实现 <code>__next__</code> 和 <code>__iter__</code>（返回自身）。<code>iter()</code> 从可迭代对象拿迭代器，<code>next()</code> 取值，取尽抛 <code>StopIteration</code>。<code>for</code> 的本质是“先 <code>iter</code> 一次、再反复 <code>next</code>、靠 <code>StopIteration</code> 收尾”。</li>
+<li>容器每次 <code>iter()</code> 产出新迭代器，故可反复遍历；迭代器自带进度，故一次性。</li>
+<li><strong>自定义迭代器</strong>有两种范式：自己既是容器又是迭代器（一次性），或容器与迭代器分离（可反复遍历）。</li>
+<li><strong>生成器函数</strong>：含 <code>yield</code> 即是；调用返回生成器对象（天生迭代器）；执行到 <code>yield</code> 暂停并冻结现场、下次从该处恢复；函数结束自动 <code>StopIteration</code>。一个生成器函数能替掉整个手写迭代器类。</li>
+<li><strong>生成器表达式</strong> <code>(expr for ...)</code> 是推导式的惰性版；作函数唯一实参时内层括号可省，避免建中间 list。</li>
+<li><strong><code>yield from 可迭代</code></strong> 逐个转交其每个值，适合拼接与递归展平。</li>
+<li><strong><code>itertools</code></strong>：<code>count</code>/<code>cycle</code>/<code>repeat</code>（无限，需截断）、<code>islice</code>（迭代器切片）、<code>chain</code>（拼接）、<code>groupby</code>（按相邻 key 分组，需先排序，group 是惰性子迭代器）。</li>
+<li><strong>惰性求值的价值</strong>：恒定内存处理超大 / 无限数据、流水线组合不物化、短路提前停止。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.path", "navigation.prune", "toc.follow", "navigation.top", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
